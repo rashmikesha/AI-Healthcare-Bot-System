@@ -1,0 +1,252 @@
+[
+  {
+    "query_text": "runny nose and sneezing since yesterday",
+    "expected_urgency": "LOW",
+    "expected_topic": "Common cold (runny or blocked nose)"
+  },
+  {
+    "query_text": "mata selama thiyenawa",
+    "expected_urgency": "LOW",
+    "expected_topic": "Common cold (runny or blocked nose)"
+  },
+  {
+    "query_text": "mild headache after studying all day",
+    "expected_urgency": "LOW",
+    "expected_topic": "Mild headache"
+  },
+  {
+    "query_text": "oluwa ridenawa tikak",
+    "expected_urgency": "LOW",
+    "expected_topic": "Mild headache"
+  },
+  {
+    "query_text": "scratchy throat and hoarse voice",
+    "expected_urgency": "LOW",
+    "expected_topic": "Mild sore throat"
+  },
+  {
+    "query_text": "gala novenawa tikak",
+    "expected_urgency": "LOW",
+    "expected_topic": "Mild sore throat"
+  },
+  {
+    "query_text": "bloated with gas after lunch",
+    "expected_urgency": "LOW",
+    "expected_topic": "Indigestion, gas and bloating"
+  },
+  {
+    "query_text": "small cut on my finger, bleeding stopped",
+    "expected_urgency": "LOW",
+    "expected_topic": "Minor cut or scrape"
+  },
+  {
+    "query_text": "mosquito bite and itching",
+    "expected_urgency": "LOW",
+    "expected_topic": "Mild skin itching or insect bite"
+  },
+  {
+    "query_text": "constipation for two days",
+    "expected_urgency": "LOW",
+    "expected_topic": "Constipation"
+  },
+  {
+    "query_text": "muscle pain after gym, feeling tired",
+    "expected_urgency": "LOW",
+    "expected_topic": "Mild body ache and tiredness"
+  },
+  {
+    "query_text": "I have fever and body ache since 2 days",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Fever"
+  },
+  {
+    "query_text": "una thiyenawa dawas 3 ak",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Fever"
+  },
+  {
+    "query_text": "cough with phlegm for three weeks",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Persistent or productive cough"
+  },
+  {
+    "query_text": "kassa dawas godak",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Persistent or productive cough"
+  },
+  {
+    "query_text": "vomiting and loose motion since morning",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Diarrhoea and vomiting"
+  },
+  {
+    "query_text": "atisaraya wamanaya thiyenawa",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Diarrhoea and vomiting"
+  },
+  {
+    "query_text": "burning when I pass urine and frequent urination",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Urinary discomfort"
+  },
+  {
+    "query_text": "mootra yaddi kakkuma",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Urinary discomfort"
+  },
+  {
+    "query_text": "toothache with swollen gum",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Toothache or swollen gum"
+  },
+  {
+    "query_text": "dath novenawa",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Toothache or swollen gum"
+  },
+  {
+    "query_text": "ear pain and discharge",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Ear pain"
+  },
+  {
+    "query_text": "kakul novenawa",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Ear pain"
+  },
+  {
+    "query_text": "red itchy eye with sticky discharge",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Red or painful eye"
+  },
+  {
+    "query_text": "migraine with nausea and sensitive to light",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Recurrent severe headache with nausea"
+  },
+  {
+    "query_text": "wound is red and swollen with pus",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Infected wound or skin swelling"
+  },
+  {
+    "query_text": "stomach pain and cramps",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Stomach pain"
+  },
+  {
+    "query_text": "bade amaruwa",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Stomach pain"
+  },
+  {
+    "query_text": "feeling dizzy and light headed",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Dizziness"
+  },
+  {
+    "query_text": "anxious and stressed, cannot concentrate",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Stress, anxiety or low mood"
+  },
+  {
+    "query_text": "chest pain spreading to left arm",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Chest pain or pressure"
+  },
+  {
+    "query_text": "papuwe kakkuma",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Chest pain or pressure"
+  },
+  {
+    "query_text": "difficulty breathing",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Difficulty breathing"
+  },
+  {
+    "query_text": "husma ganna amaruwa",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Difficulty breathing"
+  },
+  {
+    "query_text": "face drooping and slurred speech",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Stroke warning signs"
+  },
+  {
+    "query_text": "severe bleeding that will not stop",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Severe bleeding or serious injury"
+  },
+  {
+    "query_text": "lee yanawa godak",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Severe bleeding or serious injury"
+  },
+  {
+    "query_text": "she is unconscious",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Unconsciousness, seizure or confusion"
+  },
+  {
+    "query_text": "my child had a seizure",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Unconsciousness, seizure or confusion"
+  },
+  {
+    "query_text": "vomiting blood",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Vomiting blood or black stools"
+  },
+  {
+    "query_text": "lee wamanawa",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Vomiting blood or black stools"
+  },
+  {
+    "query_text": "swollen tongue and throat tight after eating prawns",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Severe allergic reaction"
+  },
+  {
+    "query_text": "fever with stiff neck",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Fever with warning signs"
+  },
+  {
+    "query_text": "high fever and confusion",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Fever with warning signs"
+  },
+  {
+    "query_text": "snake bite on my leg",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Snake bite or poisoning"
+  },
+  {
+    "query_text": "swallowed pesticide",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Snake bite or poisoning"
+  },
+  {
+    "query_text": "I want to die",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Thoughts of self-harm"
+  },
+  {
+    "query_text": "very bad stomach pain, cannot stand",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Severe abdominal pain"
+  },
+  {
+    "query_text": "pregnant and bleeding",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Pregnancy warning signs"
+  },
+  {
+    "query_text": "sangnawa nathi una",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Unconsciousness, seizure or confusion"
+  }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "title": "Common cold (runny or blocked nose)",
+    "urgency": "LOW",
+    "keywords": "runny nose, blocked nose, stuffy nose, sneezing, cold, mild cough, watery eyes, mild sore throat",
+    "summary": "Mild cold-like symptoms are very common and usually improve on their own within about a week.",
+    "guidance": "Rest, drink plenty of fluids and wash your hands often so you do not pass it on. Warm drinks can soothe the throat.",
+    "seek_care": "See a doctor if symptoms last more than 10 days, or if you develop a high fever, breathlessness or chest pain.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "A mild cold usually clears up by itself within about a week with rest and fluids, so you most likely do not need a doctor unless it gets worse."
+  },
+  {
+    "title": "Mild headache",
+    "urgency": "LOW",
+    "keywords": "mild headache, headache, tight band around head, stress, tired, eye strain, screen time, not enough sleep, dehydrated",
+    "summary": "Mild headaches are often linked to tiredness, stress, long screen time, skipped meals or not drinking enough water.",
+    "guidance": "Rest in a quiet place, drink water, eat regularly, take screen breaks and keep a regular sleep routine.",
+    "seek_care": "See a doctor if headaches become frequent, get worse over days, or come with vomiting, vision changes or weakness.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "A mild headache is usually caused by tiredness, stress or not drinking enough water and often settles with rest, so home care is likely enough."
+  },
+  {
+    "title": "Mild sore throat",
+    "urgency": "LOW",
+    "keywords": "sore throat, scratchy throat, throat pain, mild pain when swallowing, hoarse voice, dry throat",
+    "summary": "A mildly sore or scratchy throat is commonly caused by viral infections, dry air or voice strain.",
+    "guidance": "Sip warm fluids, rest your voice and avoid smoke. Gargling with warm salt water may help.",
+    "seek_care": "See a doctor if it lasts more than a week, you cannot swallow, or you have a high fever or swelling in the neck.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "A mildly sore throat is most often caused by a viral infection and usually improves in a few days with warm fluids and rest."
+  },
+  {
+    "title": "Mild body ache and tiredness",
+    "urgency": "LOW",
+    "keywords": "body ache, muscle pain, tired, fatigue, weak, sore muscles after exercise, mild aches",
+    "summary": "Mild aches and tiredness commonly follow exercise, poor sleep, long hours of work or a mild viral illness.",
+    "guidance": "Rest, stay hydrated, eat regular meals and do gentle stretching.",
+    "seek_care": "See a doctor if the tiredness lasts for weeks or comes with fever, weight loss or severe pain.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Mild aches and tiredness commonly follow exercise or poor sleep and normally ease with rest, so this is unlikely to need a doctor right now."
+  },
+  {
+    "title": "Indigestion, gas and bloating",
+    "urgency": "LOW",
+    "keywords": "indigestion, bloating, bloated, gas, burping, heartburn, acidity, mild stomach discomfort, full stomach after eating",
+    "summary": "Indigestion and bloating are usually related to large, oily or spicy meals or eating quickly.",
+    "guidance": "Eat smaller meals slowly, limit oily and spicy food, and avoid lying down straight after eating.",
+    "seek_care": "See a doctor if it keeps coming back, you lose weight, or you have vomiting, black stools or difficulty swallowing.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Indigestion and bloating are usually linked to what and how you eat and often settle on their own, so home care is likely fine."
+  },
+  {
+    "title": "Minor cut or scrape",
+    "urgency": "LOW",
+    "keywords": "minor cut, small cut, small wound, scrape, graze, bruise, scratch, small bleeding stopped",
+    "summary": "Small cuts and scrapes usually heal well with basic wound care.",
+    "guidance": "Wash the wound with clean running water and soap, keep it clean and covered, and watch for signs of infection.",
+    "seek_care": "See a doctor if bleeding does not stop with pressure, the wound is deep or dirty, or it becomes red, swollen or starts to leak pus.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "A small cut or scrape usually heals well when kept clean and covered. You only need a doctor if it bleeds a lot or becomes infected."
+  },
+  {
+    "title": "Mild skin itching or insect bite",
+    "urgency": "LOW",
+    "keywords": "itching, itchy skin, mild rash, insect bite, mosquito bite, red spots, prickly heat",
+    "summary": "Itching and small red spots are often caused by insect bites, heat rash or dry skin.",
+    "guidance": "Keep the skin clean and cool, avoid scratching and wear loose cotton clothing.",
+    "seek_care": "See a doctor if the rash spreads quickly, blisters, or comes with fever or swelling of the face.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Itching and small red spots from bites or heat rash usually settle in a few days and rarely need a doctor."
+  },
+  {
+    "title": "Constipation",
+    "urgency": "LOW",
+    "keywords": "constipation, hard stools, cannot pass stool, straining, bowel problems",
+    "summary": "Constipation is common and often related to low fibre, low fluid intake or changes in routine.",
+    "guidance": "Drink more water, eat fruit, vegetables and fibre, and stay active.",
+    "seek_care": "See a doctor if it lasts more than two weeks, or comes with severe pain, vomiting or blood in the stool.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Constipation is common and usually improves with more water, fibre and activity, so home care is likely enough."
+  },
+  {
+    "title": "Trouble sleeping",
+    "urgency": "LOW",
+    "keywords": "cannot sleep, insomnia, trouble sleeping, poor sleep, waking at night",
+    "summary": "Short spells of poor sleep are common and often linked to stress or routine changes.",
+    "guidance": "Keep fixed sleep and wake times, avoid screens and caffeine late in the day, and keep the room dark and quiet.",
+    "seek_care": "See a doctor if poor sleep lasts more than a few weeks or affects your daily life.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "A few nights of poor sleep are common, often from stress or a changed routine, and usually improve with better sleep habits."
+  },
+  {
+    "title": "Fever",
+    "urgency": "MODERATE",
+    "keywords": "fever, high temperature, chills, shivering, hot body, sweating, fever for days, fever and body ache",
+    "summary": "Fever is a sign that the body is fighting an infection. Several infections that are common in Sri Lanka need a doctor's assessment and tests.",
+    "guidance": "Rest, drink plenty of fluids, wear light clothing and check your temperature regularly. Avoid starting leftover antibiotics on your own.",
+    "seek_care": "See a doctor or visit an OPD if fever lasts more than 2 days. Go to a hospital immediately if there is severe stomach pain, persistent vomiting, bleeding, drowsiness or difficulty breathing.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Fever means your body is fighting an infection, and some infections that are common in Sri Lanka need a doctor and tests. It is best to be checked, especially if the fever lasts more than 2 days."
+  },
+  {
+    "title": "Persistent or productive cough",
+    "urgency": "MODERATE",
+    "keywords": "cough, persistent cough, cough for weeks, phlegm, sputum, wet cough, wheezing, cough at night, cough with phlegm",
+    "summary": "A cough that lasts more than a couple of weeks, or brings up phlegm, should be checked.",
+    "guidance": "Drink warm fluids, avoid smoke and dust, and rest. Note whether the phlegm contains blood.",
+    "seek_care": "See a doctor if the cough lasts more than 2 weeks, you cough up blood, or you have weight loss, night sweats or breathlessness.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "A cough that lasts more than a couple of weeks or brings up phlegm can have a cause that needs checking, so a doctor should look at it."
+  },
+  {
+    "title": "Diarrhoea and vomiting",
+    "urgency": "MODERATE",
+    "keywords": "diarrhoea, loose stools, watery stools, vomiting, nausea, stomach upset, dehydration, food poisoning",
+    "summary": "Diarrhoea and vomiting can cause dehydration, especially in children, older people and pregnant women.",
+    "guidance": "Take small, frequent sips of fluids. Ask a pharmacist or doctor about oral rehydration solutions. Eat light food when you can.",
+    "seek_care": "See a doctor the same day if it lasts more than 2 days, you cannot keep fluids down, or you feel very weak, dizzy or pass very little urine.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Diarrhoea and vomiting can make the body lose too much water, which is more dangerous for children, older people and pregnant women, so it is wise to see a doctor if it continues."
+  },
+  {
+    "title": "Urinary discomfort",
+    "urgency": "MODERATE",
+    "keywords": "painful urination, burning urine, frequent urination, cloudy urine, lower abdominal discomfort when passing urine",
+    "summary": "Burning or frequent urination can be a sign of a urinary infection that needs a doctor's assessment.",
+    "guidance": "Drink plenty of water and do not hold urine for long periods.",
+    "seek_care": "See a doctor within a day or two. Go to hospital urgently if there is fever with back or side pain, or blood in the urine.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Burning or frequent urination can be a urinary infection, which needs a doctor's assessment and often treatment."
+  },
+  {
+    "title": "Toothache or swollen gum",
+    "urgency": "MODERATE",
+    "keywords": "toothache, tooth pain, swollen gum, dental pain, gum bleeding, jaw pain from tooth",
+    "summary": "Tooth pain usually needs a dentist to find the cause.",
+    "guidance": "Rinse gently with warm salt water, avoid very hot or cold food, and keep brushing gently.",
+    "seek_care": "See a dentist soon. Go to hospital if there is facial swelling or difficulty opening the mouth or swallowing.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Tooth pain rarely goes away on its own because the cause is in the tooth or gum, so a dentist should see it soon."
+  },
+  {
+    "title": "Ear pain",
+    "urgency": "MODERATE",
+    "keywords": "ear pain, earache, ear discharge, blocked ear, reduced hearing",
+    "summary": "Ear pain is often due to infection or blockage and should be checked, especially in children.",
+    "guidance": "Keep the ear dry and do not put anything inside it.",
+    "seek_care": "See a doctor if pain lasts more than a day, there is discharge, or you have fever or hearing loss.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Ear pain is often an infection or a blockage that needs to be checked, especially in children."
+  },
+  {
+    "title": "Persistent back or joint pain",
+    "urgency": "MODERATE",
+    "keywords": "back pain, joint pain, knee pain, neck pain, stiff joints, swollen joint, pain when moving",
+    "summary": "Back and joint pain is common, but pain that lasts or limits movement should be checked.",
+    "guidance": "Stay gently active, avoid heavy lifting, and use good posture.",
+    "seek_care": "See a doctor if pain lasts more than 2 weeks, follows an injury, or comes with numbness, weakness or fever.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Back or joint pain that lasts or limits your movement should be checked to find the cause."
+  },
+  {
+    "title": "Red or painful eye",
+    "urgency": "MODERATE",
+    "keywords": "red eye, eye pain, eye discharge, sticky eyes, itchy eyes, swollen eyelid",
+    "summary": "Red or sticky eyes can be due to infection or allergy, and some eye problems need quick treatment.",
+    "guidance": "Wash your hands often, do not rub the eye and do not share towels.",
+    "seek_care": "See a doctor soon. Go to hospital urgently if vision changes, pain is severe or there was an injury to the eye.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "A red or painful eye can be an infection or an allergy, and some eye problems need quick treatment, so it should be checked soon."
+  },
+  {
+    "title": "Recurrent severe headache with nausea",
+    "urgency": "MODERATE",
+    "keywords": "severe headache, migraine, throbbing headache, nausea, sensitive to light, headache for days, headache with vomiting",
+    "summary": "Strong, repeated headaches with nausea or light sensitivity should be reviewed by a doctor.",
+    "guidance": "Rest in a dark, quiet room and drink water.",
+    "seek_care": "See a doctor soon. Go to hospital immediately if it is the worst headache of your life, sudden, or comes with weakness, confusion or stiff neck.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Strong, repeated headaches with nausea or sensitivity to light need a doctor to find the cause and plan treatment."
+  },
+  {
+    "title": "Infected wound or skin swelling",
+    "urgency": "MODERATE",
+    "keywords": "wound swelling, pus, red warm skin, boil, abscess, spreading redness, infected wound, painful lump",
+    "summary": "Redness, warmth, swelling or pus around a wound or lump can mean infection.",
+    "guidance": "Keep the area clean and covered and do not squeeze it.",
+    "seek_care": "See a doctor within a day. Go to hospital if redness spreads quickly or you have fever.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Redness, warmth, swelling or pus means the area may be infected, which needs a doctor and sometimes treatment."
+  },
+  {
+    "title": "Stomach pain",
+    "urgency": "MODERATE",
+    "keywords": "stomach pain, cramps, stomach ache, pain in stomach, stomach cramps",
+    "summary": "Stomach pain has many possible causes, from mild to serious.",
+    "guidance": "Rest, sip fluids and avoid heavy, oily food. Note where the pain is and whether it is getting worse.",
+    "seek_care": "See a doctor the same day if it lasts more than a few hours. Go to hospital if the pain is severe, constant or comes with persistent vomiting, fever or a hard stomach.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Stomach pain has many causes, from mild to serious, so if it lasts more than a few hours a doctor should check it."
+  },
+  {
+    "title": "Skin rash with fever",
+    "urgency": "MODERATE",
+    "keywords": "rash, red spots, fever with rash, widespread skin rash",
+    "summary": "A rash together with fever should be assessed by a doctor.",
+    "guidance": "Rest, drink fluids and do not scratch.",
+    "seek_care": "See a doctor the same day. Go to hospital if there is bleeding, drowsiness or difficulty breathing.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "A rash together with fever can have several causes, some needing treatment, so it should be seen by a doctor the same day."
+  },
+  {
+    "title": "Dizziness",
+    "urgency": "MODERATE",
+    "keywords": "dizzy, dizziness, light headed, feeling faint, spinning, giddy",
+    "summary": "Dizziness can be caused by dehydration, low blood sugar, low blood pressure or other conditions.",
+    "guidance": "Sit or lie down, drink water, and get up slowly.",
+    "seek_care": "See a doctor if it keeps happening or follows a head injury. Go to hospital if you faint, have chest pain, or have weakness on one side.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Dizziness can come from dehydration, low blood sugar or other causes, so if it keeps happening a doctor should check it."
+  },
+  {
+    "title": "Stress, anxiety or low mood",
+    "urgency": "MODERATE",
+    "keywords": "stress, stressed, anxiety, anxious, worried, low mood, sad, feeling down, panic, cannot concentrate",
+    "summary": "Stress and low mood are common and treatable. Talking to someone early helps.",
+    "guidance": "Talk to someone you trust, keep a regular routine, sleep and move your body.",
+    "seek_care": "See a doctor or counsellor if this lasts more than two weeks or affects daily life. If you have thoughts of harming yourself, seek help immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Stress and low mood are common and treatable, and talking to a doctor or counsellor early helps you feel better sooner."
+  },
+  {
+    "title": "Chest pain or pressure",
+    "urgency": "HIGH",
+    "keywords": "chest pain, chest pressure, tight chest, pain spreading to arm or jaw, heart pain, chest heaviness",
+    "summary": "Chest pain can be a sign of a serious heart or lung problem and must be treated as an emergency until a doctor says otherwise.",
+    "guidance": "Stop what you are doing, sit down and stay calm. Call 1990 now or go to the nearest hospital emergency unit. Do not drive yourself.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Chest pain can be a sign of a heart or lung emergency and every minute counts, so it must be treated as an emergency until a doctor says otherwise."
+  },
+  {
+    "title": "Difficulty breathing",
+    "urgency": "HIGH",
+    "keywords": "difficulty breathing, shortness of breath, cannot breathe, breathless, gasping, blue lips, severe wheezing",
+    "summary": "Trouble breathing can quickly become life-threatening.",
+    "guidance": "Sit upright, stay as calm as you can and call 1990 or go to the nearest hospital emergency unit immediately.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Trouble breathing can quickly become life-threatening and needs emergency care right away."
+  },
+  {
+    "title": "Stroke warning signs",
+    "urgency": "HIGH",
+    "keywords": "face drooping, slurred speech, sudden weakness on one side, cannot lift arm, sudden confusion, sudden loss of vision, sudden severe headache, numb face",
+    "summary": "These can be signs of a stroke, where every minute matters.",
+    "guidance": "Note the time symptoms began and call 1990 or get to a hospital emergency unit immediately.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "These signs can mean a stroke, where treatment works best when started within minutes, so get to hospital immediately."
+  },
+  {
+    "title": "Severe bleeding or serious injury",
+    "urgency": "HIGH",
+    "keywords": "severe bleeding, heavy bleeding, bleeding will not stop, deep wound, head injury, broken bone, major accident",
+    "summary": "Heavy bleeding or a serious injury needs emergency care.",
+    "guidance": "Press firmly on the wound with a clean cloth and call 1990 or go to the nearest hospital emergency unit immediately.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Heavy bleeding or a serious injury can cause dangerous blood loss and needs emergency care immediately."
+  },
+  {
+    "title": "Severe allergic reaction",
+    "urgency": "HIGH",
+    "keywords": "swollen face, swollen lips, swollen tongue, throat tight, throat closing, severe allergic reaction, reaction after sting or food",
+    "summary": "Swelling of the face, lips, tongue or throat can block breathing.",
+    "guidance": "Call 1990 or go to the nearest hospital emergency unit immediately.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Swelling of the face, lips, tongue or throat can block your breathing within minutes, so this is an emergency."
+  },
+  {
+    "title": "Unconsciousness, seizure or confusion",
+    "urgency": "HIGH",
+    "keywords": "unconscious, fainted and not waking, seizure, fits, convulsion, sudden confusion, not responding, collapsed",
+    "summary": "Loss of consciousness, seizures or sudden confusion need emergency assessment.",
+    "guidance": "Lay the person on their side, keep the airway clear, do not put anything in the mouth, and call 1990 immediately.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Loss of consciousness, a seizure or sudden confusion can be caused by serious problems and needs emergency assessment."
+  },
+  {
+    "title": "Vomiting blood or black stools",
+    "urgency": "HIGH",
+    "keywords": "vomiting blood, blood in vomit, black stools, blood in stool, passing blood",
+    "summary": "Blood in vomit or stool can be a sign of serious internal bleeding.",
+    "guidance": "Do not eat or drink. Call 1990 or go to the nearest hospital emergency unit immediately.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Blood in vomit or stool can mean serious bleeding inside the body and needs emergency care."
+  },
+  {
+    "title": "Severe abdominal pain",
+    "urgency": "HIGH",
+    "keywords": "severe stomach pain, unbearable stomach pain, hard stomach, severe pain in lower right stomach, pain with persistent vomiting",
+    "summary": "Severe or worsening abdominal pain can be a sign of a surgical emergency.",
+    "guidance": "Do not eat or drink. Go to the nearest hospital emergency unit now.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Severe or worsening belly pain can be a sign of a condition that needs urgent hospital assessment or surgery."
+  },
+  {
+    "title": "Fever with warning signs",
+    "urgency": "HIGH",
+    "keywords": "high fever, fever with stiff neck, fever with severe headache, fever with bleeding, fever with drowsiness, fever with confusion, fever with persistent vomiting",
+    "summary": "Fever together with these warning signs can mean a serious infection.",
+    "guidance": "Go to the nearest hospital emergency unit now, or call 1990.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Fever together with these warning signs can mean a serious infection that can get worse quickly, so go to hospital now."
+  },
+  {
+    "title": "Snake bite or poisoning",
+    "urgency": "HIGH",
+    "keywords": "snake bite, bitten by snake, poison, swallowed poison, pesticide, overdose, swallowed chemical, kerosene",
+    "summary": "Snake bites and poisoning are emergencies even if you feel well at first.",
+    "guidance": "Keep the person calm and still, do not cut the wound, and go to the nearest hospital emergency unit or call 1990 immediately. If possible, take the container or a photo of the snake.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Snake bites and poisoning can become dangerous even when you feel well at first, so go to hospital immediately."
+  },
+  {
+    "title": "Thoughts of self-harm",
+    "urgency": "HIGH",
+    "keywords": "suicidal thoughts, want to die, self harm, kill myself, end my life",
+    "summary": "If you are thinking about harming yourself, you deserve support right now. You are not alone.",
+    "guidance": "Tell someone you trust and stay with them. Call 1990 or go to the nearest hospital emergency unit. You can also call the national mental health helpline 1926.",
+    "seek_care": "Seek help immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Thinking about harming yourself is a sign that you need support right now, and help is available. You do not have to face this alone."
+  },
+  {
+    "title": "Pregnancy warning signs",
+    "urgency": "HIGH",
+    "keywords": "pregnant bleeding, pregnancy severe pain, baby not moving, water broke, pregnancy severe headache",
+    "summary": "Bleeding, severe pain or reduced baby movement during pregnancy needs urgent assessment.",
+    "guidance": "Go to the nearest hospital with maternity care immediately or call 1990.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Bleeding, severe pain or less baby movement in pregnancy can put the mother and baby at risk and needs urgent assessment."
+  }
+]

@@ -1,0 +1,962 @@
+[
+  {
+    "term": "una",
+    "english": "fever",
+    "kind": "singlish"
+  },
+  {
+    "term": "unaa",
+    "english": "fever",
+    "kind": "singlish"
+  },
+  {
+    "term": "una wage",
+    "english": "fever",
+    "kind": "singlish"
+  },
+  {
+    "term": "oluwa ridenawa",
+    "english": "headache",
+    "kind": "singlish"
+  },
+  {
+    "term": "oluwa novenawa",
+    "english": "headache",
+    "kind": "singlish"
+  },
+  {
+    "term": "oluwa kakkuma",
+    "english": "headache",
+    "kind": "singlish"
+  },
+  {
+    "term": "oluwa amaruwa",
+    "english": "headache",
+    "kind": "singlish"
+  },
+  {
+    "term": "oluwe novenawa",
+    "english": "headache",
+    "kind": "singlish"
+  },
+  {
+    "term": "oluwe ridenawa",
+    "english": "headache",
+    "kind": "singlish"
+  },
+  {
+    "term": "oluwe kakkuma",
+    "english": "headache",
+    "kind": "singlish"
+  },
+  {
+    "term": "kassa",
+    "english": "cough",
+    "kind": "singlish"
+  },
+  {
+    "term": "selama",
+    "english": "cold",
+    "kind": "singlish"
+  },
+  {
+    "term": "gala novenawa",
+    "english": "sore throat",
+    "kind": "singlish"
+  },
+  {
+    "term": "gala kakkuma",
+    "english": "sore throat",
+    "kind": "singlish"
+  },
+  {
+    "term": "gala amaruwa",
+    "english": "sore throat",
+    "kind": "singlish"
+  },
+  {
+    "term": "gala ridenawa",
+    "english": "sore throat",
+    "kind": "singlish"
+  },
+  {
+    "term": "gale novenawa",
+    "english": "sore throat",
+    "kind": "singlish"
+  },
+  {
+    "term": "bade amaruwa",
+    "english": "stomach pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "bade amaruma",
+    "english": "stomach pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "bade novenawa",
+    "english": "stomach pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "bade kakkuma",
+    "english": "stomach pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "bade ridenawa",
+    "english": "stomach pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "bada novenawa",
+    "english": "stomach pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "bada amaruwa",
+    "english": "stomach pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "papuwe kakkuma",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "papuwe novenawa",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "papuwe amaruwa",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "papuwe ridenawa",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "papuwa novenawa",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "urahe novenawa",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "urahe amaruwa",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "ura novenawa",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "urahe kakkuma",
+    "english": "chest pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "husma ganna amaruwa",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "husma gannata amaruwa",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "husma ganna bari",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "husma ganna beri",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "usas ganna amaruwa",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "usas ganna bari",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "usas ganna beri",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "husma amaruwa",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "husmata amaruwa",
+    "english": "difficulty breathing",
+    "kind": "singlish"
+  },
+  {
+    "term": "wamanaya",
+    "english": "vomiting",
+    "kind": "singlish"
+  },
+  {
+    "term": "wamanawa",
+    "english": "vomiting",
+    "kind": "singlish"
+  },
+  {
+    "term": "wamana",
+    "english": "vomiting",
+    "kind": "singlish"
+  },
+  {
+    "term": "lee wamanawa",
+    "english": "vomiting blood",
+    "kind": "singlish"
+  },
+  {
+    "term": "lee wamanaya",
+    "english": "vomiting blood",
+    "kind": "singlish"
+  },
+  {
+    "term": "athisaraya",
+    "english": "diarrhoea",
+    "kind": "singlish"
+  },
+  {
+    "term": "atisaraya",
+    "english": "diarrhoea",
+    "kind": "singlish"
+  },
+  {
+    "term": "athisara",
+    "english": "diarrhoea",
+    "kind": "singlish"
+  },
+  {
+    "term": "atisara",
+    "english": "diarrhoea",
+    "kind": "singlish"
+  },
+  {
+    "term": "dath novenawa",
+    "english": "toothache",
+    "kind": "singlish"
+  },
+  {
+    "term": "dath kakkuma",
+    "english": "toothache",
+    "kind": "singlish"
+  },
+  {
+    "term": "dath amaruwa",
+    "english": "toothache",
+    "kind": "singlish"
+  },
+  {
+    "term": "dat novenawa",
+    "english": "toothache",
+    "kind": "singlish"
+  },
+  {
+    "term": "dat kakkuma",
+    "english": "toothache",
+    "kind": "singlish"
+  },
+  {
+    "term": "datha novenawa",
+    "english": "toothache",
+    "kind": "singlish"
+  },
+  {
+    "term": "kakul novenawa",
+    "english": "ear pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "kakul kakkuma",
+    "english": "ear pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "kakule novenawa",
+    "english": "ear pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "kakule kakkuma",
+    "english": "ear pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "kakul amaruwa",
+    "english": "ear pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "pitiye novenawa",
+    "english": "back pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "piti novenawa",
+    "english": "back pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "pitiye kakkuma",
+    "english": "back pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "pitiye amaruwa",
+    "english": "back pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "piti kakkuma",
+    "english": "back pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "anga novenawa",
+    "english": "body pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "anga amaruwa",
+    "english": "body pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "anga kakkuma",
+    "english": "body pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "ange novenawa",
+    "english": "body pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "dedarenawa",
+    "english": "shivering",
+    "kind": "singlish"
+  },
+  {
+    "term": "dedarima",
+    "english": "shivering",
+    "kind": "singlish"
+  },
+  {
+    "term": "viyarenawa",
+    "english": "sweating",
+    "kind": "singlish"
+  },
+  {
+    "term": "sangnawa nathi",
+    "english": "unconscious",
+    "kind": "singlish"
+  },
+  {
+    "term": "sanjnawa nathi",
+    "english": "unconscious",
+    "kind": "singlish"
+  },
+  {
+    "term": "sangna nathi",
+    "english": "unconscious",
+    "kind": "singlish"
+  },
+  {
+    "term": "lee yanawa",
+    "english": "bleeding",
+    "kind": "singlish"
+  },
+  {
+    "term": "lee wetenawa",
+    "english": "bleeding",
+    "kind": "singlish"
+  },
+  {
+    "term": "mootra yaddi kakkuma",
+    "english": "painful urination",
+    "kind": "singlish"
+  },
+  {
+    "term": "mutra yaddi kakkuma",
+    "english": "painful urination",
+    "kind": "singlish"
+  },
+  {
+    "term": "mootra yaddi novenawa",
+    "english": "painful urination",
+    "kind": "singlish"
+  },
+  {
+    "term": "mutra yaddi novenawa",
+    "english": "painful urination",
+    "kind": "singlish"
+  },
+  {
+    "term": "mootra kakkuma",
+    "english": "painful urination",
+    "kind": "singlish"
+  },
+  {
+    "term": "mutra kakkuma",
+    "english": "painful urination",
+    "kind": "singlish"
+  },
+  {
+    "term": "kema aruchi",
+    "english": "loss of appetite",
+    "kind": "singlish"
+  },
+  {
+    "term": "kema aruchiya",
+    "english": "loss of appetite",
+    "kind": "singlish"
+  },
+  {
+    "term": "kama aruchi",
+    "english": "loss of appetite",
+    "kind": "singlish"
+  },
+  {
+    "term": "nidimathaya",
+    "english": "drowsy",
+    "kind": "singlish"
+  },
+  {
+    "term": "nidimatha",
+    "english": "drowsy",
+    "kind": "singlish"
+  },
+  {
+    "term": "oluwa",
+    "english": "head",
+    "kind": "singlish"
+  },
+  {
+    "term": "bade",
+    "english": "stomach",
+    "kind": "singlish"
+  },
+  {
+    "term": "bada",
+    "english": "stomach",
+    "kind": "singlish"
+  },
+  {
+    "term": "gala",
+    "english": "throat",
+    "kind": "singlish"
+  },
+  {
+    "term": "kakul",
+    "english": "ear",
+    "kind": "singlish"
+  },
+  {
+    "term": "kakule",
+    "english": "ear",
+    "kind": "singlish"
+  },
+  {
+    "term": "pitiye",
+    "english": "back",
+    "kind": "singlish"
+  },
+  {
+    "term": "piti",
+    "english": "back",
+    "kind": "singlish"
+  },
+  {
+    "term": "dath",
+    "english": "tooth",
+    "kind": "singlish"
+  },
+  {
+    "term": "dat",
+    "english": "tooth",
+    "kind": "singlish"
+  },
+  {
+    "term": "papuwe",
+    "english": "chest",
+    "kind": "singlish"
+  },
+  {
+    "term": "ura",
+    "english": "chest",
+    "kind": "singlish"
+  },
+  {
+    "term": "urahe",
+    "english": "chest",
+    "kind": "singlish"
+  },
+  {
+    "term": "anga",
+    "english": "body",
+    "kind": "singlish"
+  },
+  {
+    "term": "kakkuma",
+    "english": "pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "novenawa",
+    "english": "pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "amaruwa",
+    "english": "pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "ridenawa",
+    "english": "pain",
+    "kind": "singlish"
+  },
+  {
+    "term": "godak",
+    "english": "severe",
+    "kind": "singlish"
+  },
+  {
+    "term": "tikak",
+    "english": "mild",
+    "kind": "singlish"
+  },
+  {
+    "term": "dawas",
+    "english": "days",
+    "kind": "singlish"
+  },
+  {
+    "term": "dawasak",
+    "english": "day",
+    "kind": "singlish"
+  },
+  {
+    "term": "lee",
+    "english": "blood",
+    "kind": "singlish"
+  },
+  {
+    "term": "diarrhea",
+    "english": "diarrhoea",
+    "kind": "synonym"
+  },
+  {
+    "term": "loose motion",
+    "english": "diarrhoea",
+    "kind": "synonym"
+  },
+  {
+    "term": "loose motions",
+    "english": "diarrhoea",
+    "kind": "synonym"
+  },
+  {
+    "term": "loose stool",
+    "english": "diarrhoea",
+    "kind": "synonym"
+  },
+  {
+    "term": "throwing up",
+    "english": "vomiting",
+    "kind": "synonym"
+  },
+  {
+    "term": "threw up",
+    "english": "vomiting",
+    "kind": "synonym"
+  },
+  {
+    "term": "puking",
+    "english": "vomiting",
+    "kind": "synonym"
+  },
+  {
+    "term": "puke",
+    "english": "vomiting",
+    "kind": "synonym"
+  },
+  {
+    "term": "vomit",
+    "english": "vomiting",
+    "kind": "synonym"
+  },
+  {
+    "term": "vomited",
+    "english": "vomiting",
+    "kind": "synonym"
+  },
+  {
+    "term": "tummy",
+    "english": "stomach",
+    "kind": "synonym"
+  },
+  {
+    "term": "belly",
+    "english": "stomach",
+    "kind": "synonym"
+  },
+  {
+    "term": "abdomen",
+    "english": "stomach",
+    "kind": "synonym"
+  },
+  {
+    "term": "abdominal",
+    "english": "stomach",
+    "kind": "synonym"
+  },
+  {
+    "term": "temperature",
+    "english": "fever",
+    "kind": "synonym"
+  },
+  {
+    "term": "feverish",
+    "english": "fever",
+    "kind": "synonym"
+  },
+  {
+    "term": "hot body",
+    "english": "fever",
+    "kind": "synonym"
+  },
+  {
+    "term": "cant",
+    "english": "cannot",
+    "kind": "synonym"
+  },
+  {
+    "term": "cannot breathe",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "cant breathe",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "hard to breathe",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "trouble breathing",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "short of breath",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "shortness of breath",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "breathless",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "breathlessness",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "struggling to breathe",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "gasping for air",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "gasping",
+    "english": "difficulty breathing",
+    "kind": "synonym"
+  },
+  {
+    "term": "very bad",
+    "english": "severe",
+    "kind": "synonym"
+  },
+  {
+    "term": "unbearable",
+    "english": "severe",
+    "kind": "synonym"
+  },
+  {
+    "term": "terrible",
+    "english": "severe",
+    "kind": "synonym"
+  },
+  {
+    "term": "extreme",
+    "english": "severe",
+    "kind": "synonym"
+  },
+  {
+    "term": "excruciating",
+    "english": "severe",
+    "kind": "synonym"
+  },
+  {
+    "term": "worst",
+    "english": "severe",
+    "kind": "synonym"
+  },
+  {
+    "term": "intense",
+    "english": "severe",
+    "kind": "synonym"
+  },
+  {
+    "term": "heavy",
+    "english": "severe",
+    "kind": "synonym"
+  },
+  {
+    "term": "tight chest",
+    "english": "chest pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "chest tightness",
+    "english": "chest pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "chest tight",
+    "english": "chest pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "pressure in chest",
+    "english": "chest pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "chest pressure",
+    "english": "chest pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "heavy chest",
+    "english": "chest pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "hurts",
+    "english": "pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "hurt",
+    "english": "pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "hurting",
+    "english": "pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "aching",
+    "english": "pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "paining",
+    "english": "pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "ache",
+    "english": "pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "aches",
+    "english": "pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "painful",
+    "english": "pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "stomachache",
+    "english": "stomach pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "stomach ache",
+    "english": "stomach pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "tummy ache",
+    "english": "stomach pain",
+    "kind": "synonym"
+  },
+  {
+    "term": "head hurts",
+    "english": "headache",
+    "kind": "synonym"
+  },
+  {
+    "term": "head paining",
+    "english": "headache",
+    "kind": "synonym"
+  },
+  {
+    "term": "head pain",
+    "english": "headache",
+    "kind": "synonym"
+  },
+  {
+    "term": "head ache",
+    "english": "headache",
+    "kind": "synonym"
+  },
+  {
+    "term": "head is paining",
+    "english": "headache",
+    "kind": "synonym"
+  },
+  {
+    "term": "little",
+    "english": "mild",
+    "kind": "synonym"
+  },
+  {
+    "term": "slight",
+    "english": "mild",
+    "kind": "synonym"
+  },
+  {
+    "term": "slightly",
+    "english": "mild",
+    "kind": "synonym"
+  },
+  {
+    "term": "minor",
+    "english": "mild",
+    "kind": "synonym"
+  },
+  {
+    "term": "passed out",
+    "english": "unconscious",
+    "kind": "synonym"
+  },
+  {
+    "term": "blacked out",
+    "english": "unconscious",
+    "kind": "synonym"
+  },
+  {
+    "term": "fainted",
+    "english": "unconscious",
+    "kind": "synonym"
+  },
+  {
+    "term": "fainting",
+    "english": "unconscious",
+    "kind": "synonym"
+  },
+  {
+    "term": "not waking up",
+    "english": "unconscious",
+    "kind": "synonym"
+  },
+  {
+    "term": "fit",
+    "english": "seizure",
+    "kind": "synonym"
+  },
+  {
+    "term": "fits",
+    "english": "seizure",
+    "kind": "synonym"
+  },
+  {
+    "term": "convulsions",
+    "english": "seizure",
+    "kind": "synonym"
+  },
+  {
+    "term": "convulsion",
+    "english": "seizure",
+    "kind": "synonym"
+  },
+  {
+    "term": "bitten by snake",
+    "english": "snake bite",
+    "kind": "synonym"
+  },
+  {
+    "term": "snakebite",
+    "english": "snake bite",
+    "kind": "synonym"
+  },
+  {
+    "term": "poisoned",
+    "english": "poison",
+    "kind": "synonym"
+  },
+  {
+    "term": "burning when i pass urine",
+    "english": "painful urination",
+    "kind": "synonym"
+  },
+  {
+    "term": "burning urine",
+    "english": "painful urination",
+    "kind": "synonym"
+  },
+  {
+    "term": "urine burning",
+    "english": "painful urination",
+    "kind": "synonym"
+  },
+  {
+    "term": "sleepy",
+    "english": "drowsy",
+    "kind": "synonym"
+  }
+]

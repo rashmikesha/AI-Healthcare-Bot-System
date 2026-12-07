@@ -1,0 +1,35 @@
+{% extends "triage/base.html" %}
+{% load ui_tags %}
+{% block title %}{% t "levels.title" %}{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold">{% t "levels.title" %}</h1>
+<p class="mt-2 text-lg text-ink/80 max-w-prose">{% t "levels.intro" %}</p>
+
+<div class="mt-6 space-y-4">
+  <section class="rounded-xl bg-low-tint border border-low/40 p-5">
+    <h2 class="text-xl font-bold text-low">{% t "level.low.label" %}</h2>
+    <p class="mt-1 font-bold">{% t "levels.low.sub" %}</p>
+    <p class="mt-2">{% t "levels.low.text" %}</p>
+    <p class="mt-2 text-[15px] text-ink/80">{% t "levels.low.ex" %}</p>
+  </section>
+  <section class="rounded-xl bg-mod-tint border border-mod/40 p-5">
+    <h2 class="text-xl font-bold text-mod">{% t "level.moderate.label" %}</h2>
+    <p class="mt-1 font-bold">{% t "levels.moderate.sub" %}</p>
+    <p class="mt-2">{% t "levels.moderate.text" %}</p>
+    <p class="mt-2 text-[15px] text-ink/80">{% t "levels.moderate.ex" %}</p>
+  </section>
+  <section class="rounded-xl bg-high-tint border border-high/40 p-5">
+    <h2 class="text-xl font-bold text-high">{% t "level.high.label" %}</h2>
+    <p class="mt-1 font-bold">{% t "levels.high.sub" %}</p>
+    <p class="mt-2">{% t "levels.high.text" %}</p>
+    <p class="mt-2 text-[15px] text-ink/80">{% t "levels.high.ex" %}</p>
+  </section>
+</div>
+
+<section class="mt-8 max-w-prose">
+  <h2 class="text-xl font-bold">{% t "levels.remember_title" %}</h2>
+  <p class="mt-2">{% t "levels.remember_text" %}</p>
+  <p class="mt-3">{% t "contact.ambulance" %} <a class="font-bold underline" href="tel:{{ EMERGENCY_NUMBER }}">{{ EMERGENCY_NUMBER }}</a><br>
+     {% t "contact.helpline" %} <a class="font-bold underline" href="tel:{{ HELPLINE }}">{{ HELPLINE }}</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+from django.urls import path
+
+from . import views
+
+app_name = "triage"
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("find-care/", views.find_care, name="find_care"),
+    path("levels/", views.safety, name="safety"),
+    path("language/", views.set_language, name="set_language"),
+    path("api/chat/", views.api_chat, name="api_chat"),
+    path("api/facilities/", views.api_facilities, name="api_facilities"),
+    path("evaluation/", views.evaluation, name="evaluation"),
+]

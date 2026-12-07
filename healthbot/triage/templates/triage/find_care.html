@@ -1,0 +1,8 @@
+{% extends "triage/base.html" %}
+{% load ui_tags %}
+{% block title %}{% t "nav.find_care" %}{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold">{% t "fc.title" %}</h1>
+<div class="mt-6">{% include "triage/partials/facility_finder.html" %}</div>
+<p class="mt-6 text-[15px]">{% t "fc.symptoms_link_text" %} <a class="font-bold text-sea underline" href="{% url 'triage:home' %}">{% t "fc.symptoms_link" %}</a></p>
+{% endblock %}

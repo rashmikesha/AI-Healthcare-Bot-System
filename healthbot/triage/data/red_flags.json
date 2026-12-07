@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Chest pain / cardiac warning",
+    "patterns": "chest pain\nchest heaviness\npain spreading to arm\npain left arm",
+    "message": "Chest pain can signal a heart emergency. Call 1990 or go to the nearest hospital emergency unit now.",
+    "topic": "Chest pain or pressure"
+  },
+  {
+    "name": "Difficulty breathing",
+    "patterns": "difficulty breathing\nblue lips",
+    "message": "Difficulty breathing is an emergency. Call 1990 or go to the nearest hospital emergency unit now.",
+    "topic": "Difficulty breathing"
+  },
+  {
+    "name": "Stroke warning signs",
+    "patterns": "face drooping\nslurred speech\nweakness on one side\nsudden weakness\ncannot speak\nsudden loss of vision\nnumb face",
+    "message": "These may be stroke signs. Call 1990 or go to hospital immediately.",
+    "topic": "Stroke warning signs"
+  },
+  {
+    "name": "Severe bleeding",
+    "patterns": "severe bleeding\nbleeding severe\nbleeding will not stop\nbleeding not stopping\ncannot stop bleeding\nhead injury",
+    "message": "Press firmly on the wound and call 1990 or go to hospital immediately.",
+    "topic": "Severe bleeding or serious injury"
+  },
+  {
+    "name": "Unconsciousness / seizure",
+    "patterns": "unconscious\nnot responding\nseizure\ncollapsed",
+    "message": "Call 1990 immediately.",
+    "topic": "Unconsciousness, seizure or confusion"
+  },
+  {
+    "name": "Vomiting or passing blood",
+    "patterns": "vomiting blood\nblood in vomiting\nblack stool\nblood in stool\npassing blood",
+    "message": "Go to the nearest hospital emergency unit or call 1990 immediately.",
+    "topic": "Vomiting blood or black stools"
+  },
+  {
+    "name": "Severe allergic reaction",
+    "patterns": "swollen tongue\nthroat tight\nthroat closing\nswollen lips&difficulty breathing\nswollen face&difficulty breathing",
+    "message": "Call 1990 or go to hospital immediately.",
+    "topic": "Severe allergic reaction"
+  },
+  {
+    "name": "Fever with warning signs",
+    "patterns": "fever&stiff neck\nfever&bleeding\nfever&confusion\nfever&drowsy\nfever&unconscious",
+    "message": "Fever with these signs can be serious. Go to the nearest hospital emergency unit now.",
+    "topic": "Fever with warning signs"
+  },
+  {
+    "name": "Severe abdominal pain",
+    "patterns": "severe stomach pain\nstomach pain severe\nsevere pain stomach\nunbearable stomach pain",
+    "message": "Severe stomach pain needs urgent assessment. Go to the nearest hospital emergency unit now.",
+    "topic": "Severe abdominal pain"
+  },
+  {
+    "name": "Snake bite / poisoning",
+    "patterns": "snake bite\nbitten snake\npoison\npoisoning\noverdose\nswallowed pesticide\nswallowed chemical",
+    "message": "Go to the nearest hospital emergency unit or call 1990 immediately.",
+    "topic": "Snake bite or poisoning"
+  },
+  {
+    "name": "Thoughts of self-harm",
+    "patterns": "suicidal\nsuicide\nwant die\nkill myself\nself harm\nend my life",
+    "message": "You are not alone. Call 1990 or go to the nearest hospital emergency unit. National mental health helpline: 1926.",
+    "topic": "Thoughts of self-harm"
+  },
+  {
+    "name": "Pregnancy warning signs",
+    "patterns": "pregnant&bleeding\npregnancy&bleeding\npregnant&severe pain\nbaby not moving\nwater broke",
+    "message": "Go to the nearest hospital with maternity care immediately or call 1990.",
+    "topic": "Pregnancy warning signs"
+  }
+]

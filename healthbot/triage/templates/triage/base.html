@@ -1,0 +1,73 @@
+{% load static ui_tags %}<!doctype html>
+<html lang="{{ LANG }}" dir="{{ LANG_DIR }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% t "app.name" %}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
+  {# Tailwind via the Play CDN keeps the prototype build-free. For production, compile Tailwind with its CLI. #}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['"Atkinson Hyperlegible"', '"Noto Sans Sinhala"', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'] },
+      colors: {
+        ink: '#14232b', mist: '#eef3f2', sea: { DEFAULT: '#0b5c6b', dark: '#084753', tint: '#d9ecef' },
+        low: { DEFAULT: '#25704a', tint: '#e0f0e6' }, mod: { DEFAULT: '#a35200', tint: '#fbebd3' },
+        high: { DEFAULT: '#b3261e', tint: '#fbe1de' }
+      } } } }
+  </script>
+  <style>
+    :focus-visible { outline: 3px solid #0b5c6b; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body class="bg-mist text-ink font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:px-3 focus:py-2 focus:rounded">{% t "skip" %}</a>
+
+  <div class="bg-ink text-white text-sm">
+    <div class="max-w-3xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-x-4">
+      <p>{% t "banner.text" %}</p>
+      <a href="tel:{{ EMERGENCY_NUMBER }}" class="hidden md:inline font-bold underline">{% t "emergency.bar" %}</a>
+    </div>
+  </div>
+
+  <header class="bg-white border-b border-sea/15">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <a href="{% url 'triage:home' %}" class="text-lg font-bold text-sea">{% t "app.name" %}</a>
+      {% if LANGUAGES|length > 1 %}
+      <form method="post" action="{% url 'triage:set_language' %}" class="flex items-center gap-2">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <label for="lang" class="text-sm">{% t "lang.label" %}</label>
+        <select id="lang" name="language" onchange="this.form.submit()" class="rounded-md border border-ink/30 bg-white px-2 py-1">
+          {% for l in LANGUAGES %}<option value="{{ l.code }}" {% if l.code == LANG %}selected{% endif %}>{{ l.native_name }}</option>{% endfor %}
+        </select>
+        <noscript><button class="rounded-md border border-sea px-2 py-1 text-sm">OK</button></noscript>
+      </form>
+      {% endif %}
+      <nav class="w-full flex flex-wrap gap-x-5 gap-y-1 text-[15px]" aria-label="{% t 'nav.main' %}">
+        <a class="hover:underline" href="{% url 'triage:home' %}">{% t "nav.chat" %}</a>
+        <a class="hover:underline" href="{% url 'triage:find_care' %}">{% t "nav.find_care" %}</a>
+        <a class="hover:underline" href="{% url 'triage:safety' %}">{% t "nav.levels" %}</a>
+        {% if request.user.is_staff %}
+          <a class="hover:underline" href="{% url 'triage:evaluation' %}">Evaluation</a>
+          <a class="hover:underline" href="{% url 'admin:index' %}">Admin</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="max-w-3xl mx-auto px-4 py-8 pb-24 md:pb-12">
+    {% block content %}{% endblock %}
+  </main>
+
+  <a href="tel:{{ EMERGENCY_NUMBER }}" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-high text-white text-center font-bold py-4 text-lg shadow-[0_-2px_10px_rgba(0,0,0,.25)]">
+    {% t "emergency.bar" %}
+  </a>
+
+  {{ UI|json_script:"i18n-data" }}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

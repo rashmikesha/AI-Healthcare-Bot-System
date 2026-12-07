@@ -1,0 +1,33 @@
+{% extends "triage/base.html" %}
+{% load static ui_tags %}
+{% block title %}{% t "chat.title" %}{% endblock %}
+{% block content %}
+<h1 class="sr-only">{% t "chat.title" %}</h1>
+<section id="chat" data-api="{% url 'triage:api_chat' %}" data-fac-api="{% url 'triage:api_facilities' %}"
+         data-csrf="{{ csrf_token }}" data-lang="{{ LANG }}"
+         class="rounded-xl border border-sea/20 bg-white shadow-sm">
+  <div class="flex items-center gap-3 border-b border-sea/15 px-4 py-3">
+    <span class="grid h-10 w-10 place-items-center rounded-full bg-sea text-white" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+    </span>
+    <div>
+      <p class="font-bold leading-tight">{% t "chat.bot_name" %}</p>
+    </div>
+    <button type="button" data-clear class="ml-auto rounded-full border border-sea/40 px-3 py-1 text-sm font-bold text-sea hover:bg-sea-tint">{% t "chat.clear" %}</button>
+  </div>
+
+  <div data-log class="space-y-4 p-4 min-h-[45vh]" role="log" aria-live="polite" aria-label="{% t 'chat.conversation' %}"></div>
+
+  <div data-chips class="flex flex-wrap gap-2 px-4 pb-3"></div>
+
+  <form data-form class="flex gap-2 border-t border-sea/15 p-3" autocomplete="off">
+    <label for="msg" class="sr-only">{% t "chat.input_label" %}</label>
+    <input id="msg" name="msg" disabled maxlength="{{ max_chars }}" placeholder="{% t 'chat.placeholder' %}"
+           class="min-w-0 flex-1 rounded-full border border-ink/30 bg-white px-4 py-3 text-lg disabled:bg-mist">
+    <button disabled class="rounded-full bg-sea px-6 py-3 font-bold text-white hover:bg-sea-dark disabled:opacity-50">{% t "chat.send" %}</button>
+  </form>
+</section>
+
+<noscript><p class="mt-4">{% t "chat.noscript" %}</p></noscript>
+{% endblock %}
+{% block scripts %}<script src="{% static 'triage/js/chat.js' %}" defer></script>{% endblock %}

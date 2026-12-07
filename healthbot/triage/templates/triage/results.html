@@ -1,0 +1,104 @@
+{% extends "triage/base.html" %}
+{% block title %}{{ ui.label }} | AI Healthcare Bot{% endblock %}
+{% block content %}
+
+{# The urgency band is the one loud element on the page. #}
+<section aria-labelledby="urgency-title" class="rounded-xl px-5 py-6 sm:px-7 sm:py-8
+  {% if ui.tone == 'high' %}bg-high text-white{% elif ui.tone == 'moderate' %}bg-mod text-white{% else %}bg-low text-white{% endif %}">
+  <p class="text-lg font-bold opacity-95">{{ ui.label }}</p>
+  <h1 id="urgency-title" class="mt-1 text-3xl sm:text-4xl font-bold leading-tight">{{ ui.headline }}</h1>
+  <p class="mt-3 text-lg max-w-prose">{{ ui.meaning }}</p>
+  <p class="mt-2 text-lg font-bold max-w-prose">{{ ui.action }}</p>
+  {% if ui.tone == 'high' %}
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="tel:{{ EMERGENCY_NUMBER }}" class="rounded-md bg-white px-6 py-3 text-xl font-bold text-high">Call {{ EMERGENCY_NUMBER }} now</a>
+      <a href="#find-care" class="rounded-md border-2 border-white px-6 py-3 text-lg font-bold">Find nearest hospital</a>
+    </div>
+  {% endif %}
+</section>
+
+{% if result.red_flags %}
+<section class="mt-4 rounded-lg border-2 border-high bg-high-tint p-4" aria-labelledby="flag-title">
+  <h2 id="flag-title" class="text-lg font-bold text-high">Emergency warning sign detected</h2>
+  <ul class="mt-2 space-y-1">
+    {% for f in result.red_flags %}<li>{{ f.message }}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if request.user.is_staff %}
+<section class="mt-8" aria-labelledby="read-title">
+  <h2 id="read-title" class="text-xl font-bold">How we read your message</h2>
+  <blockquote class="mt-2 border-l-4 border-sea pl-4 italic text-ink/90">{{ symptoms }}</blockquote>
+  {% if result.applied %}
+    <p class="mt-3 text-[15px]">Words we translated:</p>
+    <ul class="mt-1 flex flex-wrap gap-2">
+      {% for a in result.applied %}
+        <li class="rounded-full bg-white border border-sea/30 px-3 py-1 text-[15px]"><span class="font-bold">{{ a.source }}</span> means {{ a.english }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="mt-2 text-[15px]">We used your words as typed.</p>
+  {% endif %}
+  {% for r in result.reasons %}<p class="mt-3 text-[15px] text-ink/80">{{ r }}</p>{% endfor %}
+</section>
+{% endif %}
+
+{% if result.low_confidence %}
+<section class="mt-8 rounded-lg border border-mod bg-mod-tint p-4">
+  <h2 class="text-xl font-bold">We could not match this clearly</h2>
+  <p class="mt-1">Try describing the main symptom in a few words, such as "fever", "cough" or "stomach pain". If you are worried, or symptoms last more than a couple of days, see a doctor.</p>
+  <a class="mt-3 inline-block font-bold text-sea underline" href="{% url 'triage:home' %}">Describe it again</a>
+</section>
+{% elif top %}
+<section class="mt-8" aria-labelledby="top-title">
+  <h2 id="top-title" class="text-xl font-bold">What this may be about: {{ top.entry.title }}</h2>
+  <div class="mt-3 rounded-lg bg-white border border-ink/10 p-5 space-y-4">
+    <p class="text-lg">{{ top.entry.summary }}</p>
+    <div><h3 class="font-bold">What you can do now</h3><p>{{ top.entry.guidance }}</p></div>
+    <div><h3 class="font-bold">When to get medical help</h3><p>{{ top.entry.seek_care }}</p></div>
+  </div>
+</section>
+
+{% if others %}
+<section class="mt-6">
+  <h2 class="text-lg font-bold">Other things your symptoms may be related to</h2>
+  <div class="mt-2 space-y-2">
+    {% for m in others %}
+    <details class="rounded-lg bg-white border border-ink/10 p-4">
+      <summary class="cursor-pointer font-bold">{{ m.entry.title }}
+        </summary>
+      <p class="mt-2">{{ m.entry.summary }}</p>
+      <p class="mt-2"><strong>What you can do now:</strong> {{ m.entry.guidance }}</p>
+      <p class="mt-2"><strong>When to get medical help:</strong> {{ m.entry.seek_care }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if request.user.is_staff %}
+<details class="mt-6 rounded-lg border border-ink/10 bg-white p-4">
+  <summary class="cursor-pointer font-bold">Staff only: why these topics? (how the matching worked)</summary>
+  <p class="mt-2 text-[15px]">Your message was cleaned to: <strong>{{ result.normalised|default:"(nothing left)" }}</strong>.
+    It was compared with each topic using TF-IDF and cosine similarity. The shared words that counted most are shown below.</p>
+  <ul class="mt-3 space-y-3">
+    {% for m in result.matches %}
+    <li>
+      <div class="flex justify-between text-[15px]"><span class="font-bold">{{ m.entry.title }}</span><span>{{ m.pct }}%</span></div>
+      <div class="mt-1 h-2 rounded bg-mist"><div class="h-2 rounded bg-sea" style="width: {{ m.pct }}%"></div></div>
+      <p class="mt-1 text-sm text-ink/70">Matched on: {{ m.matched_terms|join:", " }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}
+{% endif %}
+
+<div id="find-care" class="mt-10 scroll-mt-4">
+  {% include "triage/partials/facility_finder.html" %}
+</div>
+
+<div class="mt-8 rounded-lg border border-sea/25 bg-sea-tint p-4">{% include "triage/partials/disclaimer.html" %}</div>
+<p class="mt-6"><a class="font-bold text-sea underline" href="{% url 'triage:home' %}">Check different symptoms</a></p>
+{% endblock %}
