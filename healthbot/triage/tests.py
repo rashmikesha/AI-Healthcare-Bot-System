@@ -123,3 +123,26 @@ class TriageTests(TestCase):
         self.client.post(reverse("triage:set_language"), {"language": "si", "next": "/"})
         r = chat(self.client, "una thiyenawa").json()
         self.assertIn("ආසාදන", r["meaning"])
+
+    def test_shipped_languages_are_complete(self):
+        """Language packs must cover every topic, red-flag message and interface string (no English leaks)."""
+        from .i18n import english
+        from .models import KnowledgeEntry, KnowledgeEntryTranslation, Language, RedFlagRule, RedFlagRuleTranslation, UiText
+        for code in ("si", "ta"):
+            lang = Language.objects.get(code=code)
+            self.assertEqual(UiText.objects.filter(language=lang).exclude(text="").count(), len(english()), code)
+            for e in KnowledgeEntry.objects.filter(is_active=True):
+                tr = KnowledgeEntryTranslation.objects.filter(entry=e, language=lang).first()
+                self.assertIsNotNone(tr, f"{code}: no translation for '{e.title}'")
+                for f in ("title", "summary", "guidance", "seek_care", "level_explanation"):
+                    self.assertTrue(getattr(tr, f), f"{code}: '{e.title}' is missing {f}")
+            for r in RedFlagRule.objects.filter(is_active=True):
+                self.assertTrue(RedFlagRuleTranslation.objects.filter(rule=r, language=lang).exists(), f"{code}: {r.name}")
+
+    def test_no_topic_is_english_only_in_shipped_languages(self):
+        for code in ("si", "ta"):
+            self.client.post(reverse("triage:set_language"), {"language": code, "next": "/"})
+            for text in ("scratchy throat and hoarse voice", "constipation", "una thiyenawa", "papuwe kakkuma", "dizzy"):
+                r = chat(self.client, text).json()
+                if r["top"]:
+                    self.assertFalse(r["top"]["english_only"], f"{code}: {text}")

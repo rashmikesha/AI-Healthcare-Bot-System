@@ -122,7 +122,8 @@ def safety(request):
 
 @require_GET
 def api_facilities(request):
-    ui = strings_for(get_lang_code(request))
+    lang = get_lang_code(request)
+    ui = strings_for(lang)
     kind = request.GET.get("type", "hospital")
     area = (request.GET.get("area") or "").strip()[:100]
     lat = lng = None
@@ -137,7 +138,7 @@ def api_facilities(request):
         return JsonResponse({"error": ui["err.share_location"]}, status=400)
     fallback = places.maps_fallback_url(kind, lat, lng, area) if kind in places.QUERY else ""
     try:
-        results = places.search_facilities(kind, lat, lng, area)
+        results = places.search_facilities(kind, lat, lng, area, language=lang)
     except places.PlacesError as exc:
         return JsonResponse({"error": ui.get(str(exc), ui["err.places_error"]), "fallback_url": fallback}, status=502)
     return JsonResponse({"results": results, "fallback_url": fallback})

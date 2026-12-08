@@ -35,12 +35,12 @@ def maps_fallback_url(kind, lat=None, lng=None, area=None):
     return f"https://www.google.com/maps/search/{quote_plus(q + ' near ' + (area or 'Sri Lanka'))}"
 
 
-def search_facilities(kind, lat=None, lng=None, area=None, radius_m=5000, limit=10):
+def search_facilities(kind, lat=None, lng=None, area=None, radius_m=5000, limit=10, language="en"):
     if kind not in QUERY:
         raise PlacesError("err.unknown_type")
     if not settings.GOOGLE_PLACES_API_KEY:
         raise PlacesError("err.places_key")
-    body = {"maxResultCount": limit, "languageCode": "en", "regionCode": "LK"}
+    body = {"maxResultCount": limit, "languageCode": language or "en", "regionCode": "LK"}
     if lat is not None and lng is not None:
         body["textQuery"] = QUERY[kind]
         body["locationBias"] = {"circle": {"center": {"latitude": lat, "longitude": lng}, "radius": float(radius_m)}}

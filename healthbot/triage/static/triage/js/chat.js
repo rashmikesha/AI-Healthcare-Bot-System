@@ -178,7 +178,6 @@
       p.red_flags.forEach(function (f) { b.appendChild(el('p', 'text-[16px] leading-relaxed', f.message)); });
     } else if (p.top) {
       var t = p.top;
-      b.appendChild(section(T('chat.about') + ' ' + t.title, t.summary));
       b.appendChild(section(T('chat.do_now'), t.guidance));
       if (p.urgency !== 'HIGH') b.appendChild(section(T('chat.get_help'), t.seek_care));
       if (t.english_only) b.appendChild(el('p', 'text-sm text-ink/70', T('chat.english_only')));
