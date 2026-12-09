@@ -4,7 +4,8 @@ from . import views
 
 app_name = "triage"
 urlpatterns = [
-    path("", views.home, name="home"),
+    path("", views.landing, name="home"),
+    path("chat/", views.chat_page, name="chat"),
     path("find-care/", views.find_care, name="find_care"),
     path("levels/", views.safety, name="safety"),
     path("language/", views.set_language, name="set_language"),

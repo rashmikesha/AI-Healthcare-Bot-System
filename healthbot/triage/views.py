@@ -79,7 +79,13 @@ def _payload(result, staff, lang):
 
 
 @require_GET
-def home(request):
+def landing(request):
+    """Front page: what the site does, how it works, and the way in."""
+    return render(request, "triage/landing.html", {"wrap_class": "max-w-5xl"})
+
+
+@require_GET
+def chat_page(request):
     return render(request, "triage/chat.html", {"max_chars": settings.MAX_SYMPTOM_CHARS})
 
 
@@ -134,14 +140,19 @@ def api_facilities(request):
                 raise ValueError
     except ValueError:
         return JsonResponse({"error": ui["err.coords"]}, status=400)
+    try:
+        radius_m = int(min(max(float(request.GET.get("radius", "5")), 0.5), 50) * 1000)
+    except ValueError:
+        radius_m = 5000
     if lat is None and not area:
         return JsonResponse({"error": ui["err.share_location"]}, status=400)
     fallback = places.maps_fallback_url(kind, lat, lng, area) if kind in places.QUERY else ""
     try:
-        results = places.search_facilities(kind, lat, lng, area, language=lang)
+        data = places.search_facilities(kind, lat, lng, area, radius_m=radius_m, language=lang)
     except places.PlacesError as exc:
-        return JsonResponse({"error": ui.get(str(exc), ui["err.places_error"]), "fallback_url": fallback}, status=502)
-    return JsonResponse({"results": results, "fallback_url": fallback})
+        return JsonResponse({"error": ui.get(str(exc), ui["err.search_unavailable"]), "fallback_url": fallback}, status=502)
+    data["fallback_url"] = fallback
+    return JsonResponse(data)
 
 
 @staff_member_required

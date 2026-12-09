@@ -13,7 +13,7 @@
     return s;
   }
 
-  var api = root.dataset.api, facApi = root.dataset.facApi, csrf = root.dataset.csrf, LANG = root.dataset.lang || 'en';
+  var api = root.dataset.api, findUrl = root.dataset.findUrl || '/find-care/', csrf = root.dataset.csrf, LANG = root.dataset.lang || 'en';
   var log = root.querySelector('[data-log]');
   var chips = root.querySelector('[data-chips]');
   var form = root.querySelector('[data-form]');
@@ -22,7 +22,6 @@
   var agreed = false, busy = false, replaying = false;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TONE = { low: 'bg-low text-white', moderate: 'bg-mod text-white', high: 'bg-high text-white' };
-  var KINDS = ['hospital', 'clinic', 'pharmacy'];
 
   /* ---- history kept in this tab (survives moving between pages, cleared on tab close or "Clear chat") ---- */
   // Entries are stored language-neutral: bot lines as string KEYS, answers as the user's original message.
@@ -199,93 +198,13 @@
     // 3. Next steps
     var next = el('div', 'flex flex-wrap gap-2 pt-1');
     var label = p.default_facility === 'pharmacy' ? T('chat.find_pharmacies') : T('chat.find_hospitals');
-    next.appendChild(button(label, SOLID, function () { facilityBubble(p.default_facility); }));
+    var find = el('a', SOLID + ' inline-block', label);          // opens the map page with that kind pre-selected
+    find.href = findUrl + '?type=' + (p.default_facility || 'hospital');
+    next.appendChild(find);
     next.appendChild(button(T('chat.other_symptoms'), OUTLINE, function () {
       botKey('chat.other_prompt'); input.focus();
     }));
     b.appendChild(next);
-  }
-
-  /* ---- nearby care inside the chat (not saved to history) ---- */
-  function facilityBubble(defaultKind) {
-    var kind = defaultKind || 'hospital', last = null;
-    var b = botText(T('chat.where'), false);
-    var kinds = el('div', 'flex flex-wrap gap-2');
-    var status = el('p', 'text-[15px]'); status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
-    var list = el('ul', 'divide-y divide-ink/10');
-    var fb = el('p', 'text-[15px]');
-
-    function paint() {
-      kinds.innerHTML = '';
-      KINDS.forEach(function (k) {
-        var on = k === kind;
-        var btn = button(T('kind.' + k), 'rounded-full border border-sea px-4 py-2 font-bold ' + (on ? 'bg-sea text-white' : 'bg-white text-sea hover:bg-sea-tint'),
-          function () { kind = k; paint(); search(); });
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        kinds.appendChild(btn);
-      });
-    }
-    function render(results) {
-      list.innerHTML = '';
-      if (!results.length) { status.textContent = T('fin.none'); return; }
-      status.textContent = T('chat.here', { n: results.length });
-      results.forEach(function (r) {
-        var li = el('li', 'py-2');
-        li.appendChild(el('p', 'font-bold', r.name));
-        if (r.address) li.appendChild(el('p', 'text-[15px] text-ink/80', r.address));
-        var meta = [];
-        if (r.distance_km !== null && r.distance_km !== undefined) meta.push(T('fin.away', { d: r.distance_km }));
-        if (r.open_now === true) meta.push(T('fin.open'));
-        if (r.open_now === false) meta.push(T('fin.closed'));
-        if (meta.length) li.appendChild(el('p', 'text-sm text-ink/70', meta.join(' | ')));
-        var row = el('p', 'mt-1 flex flex-wrap gap-x-4 text-[15px]');
-        if (r.phone) { var c = el('a', 'font-bold text-sea underline', T('fin.call', { p: r.phone })); c.href = 'tel:' + r.phone.replace(/[^+\d]/g, ''); row.appendChild(c); }
-        if (r.maps_url) { var m = el('a', 'font-bold text-sea underline', T('fin.maps')); m.href = r.maps_url; m.target = '_blank'; m.rel = 'noopener'; row.appendChild(m); }
-        li.appendChild(row); list.appendChild(li);
-      });
-      scrollDown();
-    }
-    function search() {
-      if (!last) return;
-      list.innerHTML = ''; fb.innerHTML = ''; status.textContent = T('fin.searching');
-      var q = new URLSearchParams({ type: kind });
-      if (last.area) q.set('area', last.area); else { q.set('lat', last.lat); q.set('lng', last.lng); }
-      fetch(facApi + '?' + q.toString(), { headers: { Accept: 'application/json' } })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-        .then(function (x) {
-          if (x.d.fallback_url) {
-            var a = el('a', 'font-bold text-sea underline', T('fin.fallback'));
-            a.href = x.d.fallback_url; a.target = '_blank'; a.rel = 'noopener'; fb.appendChild(a);
-          }
-          if (!x.ok) { status.textContent = x.d.error || T('chat.err_generic'); return; }
-          render(x.d.results);
-        })
-        .catch(function () { status.textContent = T('fin.load_err'); });
-    }
-
-    var loc = button(T('fin.use_location'), SOLID, function () {
-      if (!navigator.geolocation) { status.textContent = T('fin.no_geo'); return; }
-      status.textContent = T('fin.wait_perm');
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        last = { lat: pos.coords.latitude, lng: pos.coords.longitude }; search();
-      }, function () {
-        status.textContent = T('fin.geo_denied');
-      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 });
-    });
-    var af = el('form', 'flex gap-2');
-    var ai = el('input', 'min-w-0 flex-1 rounded-full border border-ink/30 bg-white px-4 py-2');
-    ai.placeholder = T('fin.area_placeholder'); ai.maxLength = 100; ai.setAttribute('aria-label', T('fin.area_label'));
-    af.appendChild(ai); af.appendChild(el('button', OUTLINE, T('fin.search')));
-    af.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = ai.value.trim();
-      if (!v) { status.textContent = T('fin.type_area'); return; }
-      last = { area: v }; search();
-    });
-
-    b.appendChild(kinds); b.appendChild(loc); b.appendChild(af);
-    b.appendChild(status); b.appendChild(list); b.appendChild(fb);
-    paint();
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });

@@ -3,7 +3,7 @@
 {% block title %}{% t "chat.title" %}{% endblock %}
 {% block content %}
 <h1 class="sr-only">{% t "chat.title" %}</h1>
-<section id="chat" data-api="{% url 'triage:api_chat' %}" data-fac-api="{% url 'triage:api_facilities' %}"
+<section id="chat" data-api="{% url 'triage:api_chat' %}" data-find-url="{% url 'triage:find_care' %}"
          data-csrf="{{ csrf_token }}" data-lang="{{ LANG }}"
          class="rounded-xl border border-sea/20 bg-white shadow-sm">
   <div class="flex items-center gap-3 border-b border-sea/15 px-4 py-3">

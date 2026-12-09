@@ -1,4 +1,11 @@
 {% load static ui_tags %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  .hb-pin { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9999px; background: #0b5c6b; color: #fff;
+            font: 700 14px/1 Arial, sans-serif; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+  .hb-pin.active { background: #b3261e; transform: scale(1.15); }
+  .leaflet-container { font-family: inherit; }
+</style>
 <section data-facility-finder data-api="{% url 'triage:api_facilities' %}" data-default-type="{{ default_facility|default:'hospital' }}"
          aria-label="{% t 'fin.title' %}" class="rounded-lg border border-sea/25 bg-white p-4 sm:p-5">
   <p class="text-[15px] text-ink/80">{% t "fin.privacy" %}</p>
@@ -18,8 +25,18 @@
     </form>
   </div>
 
-  <p data-status role="status" aria-live="polite" class="mt-4 text-[15px]"></p>
-  <ul data-list class="mt-2 divide-y divide-ink/10"></ul>
+  <div class="mt-3 flex items-center gap-2 text-[15px]">
+    <label for="radius" class="font-bold">{% t "fin.radius" %}</label>
+    <select id="radius" data-radius class="rounded-md border border-ink/30 bg-white px-2 py-1"></select>
+  </div>
+
+  <p data-status role="status" aria-live="polite" class="mt-4 text-[15px] font-bold"></p>
+
+  <div data-map class="mt-3 h-72 w-full rounded-lg border border-sea/25 bg-mist sm:h-96" role="region" aria-label="{% t 'fin.map_label' %}"></div>
+  <p data-map-off class="hidden mt-2 text-[15px] text-ink/80">{% t "fin.map_off" %}</p>
+
+  <ol data-list class="mt-4 divide-y divide-ink/10"></ol>
   <p data-fallback class="mt-3 text-[15px]"></p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script src="{% static 'triage/js/facilities.js' %}" defer></script>

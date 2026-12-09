@@ -1,0 +1,102 @@
+{% extends "triage/base.html" %}
+{% load ui_tags %}
+{% block title %}{% t "app.name" %}{% endblock %}
+{% block content %}
+
+{# ---------- hero ---------- #}
+<section class="grid items-center gap-12 py-4 md:grid-cols-2 md:py-10">
+  <div>
+    <h1 class="text-4xl font-bold leading-tight text-ink md:text-5xl">{% t "home.title" %}</h1>
+    <p class="mt-5 max-w-prose text-lg leading-relaxed text-ink/80">{% t "home.lead" %}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="{% url 'triage:chat' %}" class="rounded-md bg-sea px-7 py-4 text-lg font-bold text-white hover:bg-sea-dark">{% t "home.cta_chat" %}</a>
+      <a href="{% url 'triage:find_care' %}" class="rounded-md border-2 border-sea px-7 py-4 text-lg font-bold text-sea hover:bg-sea-tint">{% t "nav.find_care" %}</a>
+    </div>
+  </div>
+
+  {# a small, static example of an answer #}
+  <div class="relative isolate">
+    <div class="absolute -inset-4 -z-10 rounded-[2rem] bg-sea-tint" aria-hidden="true"></div>
+    <div class="rounded-2xl border border-sea/20 bg-white p-4 shadow-sm sm:p-5" role="img" aria-label="{% t 'home.preview_note' %}">
+      <p class="mb-3 text-sm font-bold text-sea">{% t "home.preview_note" %}</p>
+      <div class="flex justify-end">
+        <p class="max-w-[85%] rounded-2xl rounded-br-sm bg-sea px-4 py-3 text-[17px] leading-relaxed text-white">{% t "ex.1" %}</p>
+      </div>
+      <div class="mt-3 flex items-end gap-2">
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sea text-xs font-bold text-white" aria-hidden="true">AI</span>
+        <div class="min-w-0 rounded-2xl rounded-bl-sm bg-mist p-3">
+          <div class="rounded-xl bg-mod px-4 py-4 text-white">
+            <p class="font-bold opacity-95">{% t "level.moderate.label" %}</p>
+            <p class="mt-1 text-xl font-bold leading-snug">{% t "level.moderate.headline" %}</p>
+            <p class="mt-2 text-[15px] font-bold">{% t "level.moderate.action" %}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- how it works ---------- #}
+<section class="mt-16" aria-labelledby="how-title">
+  <h2 id="how-title" class="text-2xl font-bold md:text-3xl">{% t "home.how_title" %}</h2>
+  <ol class="mt-6 grid gap-4 md:grid-cols-3">
+    <li class="rounded-xl border border-sea/15 bg-white p-5">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-sea font-bold text-white">1</span>
+      <h3 class="mt-3 text-lg font-bold">{% t "home.step1_title" %}</h3>
+      <p class="mt-1 text-ink/80">{% t "home.step1_text" %}</p>
+    </li>
+    <li class="rounded-xl border border-sea/15 bg-white p-5">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-sea font-bold text-white">2</span>
+      <h3 class="mt-3 text-lg font-bold">{% t "home.step2_title" %}</h3>
+      <p class="mt-1 text-ink/80">{% t "home.step2_text" %}</p>
+    </li>
+    <li class="rounded-xl border border-sea/15 bg-white p-5">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-sea font-bold text-white">3</span>
+      <h3 class="mt-3 text-lg font-bold">{% t "fin.title" %}</h3>
+      <p class="mt-1 text-ink/80">{% t "home.step3_text" %}</p>
+    </li>
+  </ol>
+</section>
+
+{# ---------- the three levels ---------- #}
+<section class="mt-16" aria-labelledby="levels-title">
+  <h2 id="levels-title" class="text-2xl font-bold md:text-3xl">{% t "home.levels_title" %}</h2>
+  <div class="mt-6 grid gap-4 md:grid-cols-3">
+    <div class="rounded-xl border border-low/40 bg-low-tint p-5">
+      <h3 class="text-lg font-bold text-low">{% t "level.low.label" %}</h3>
+      <p class="mt-1">{% t "levels.low.sub" %}</p>
+    </div>
+    <div class="rounded-xl border border-mod/40 bg-mod-tint p-5">
+      <h3 class="text-lg font-bold text-mod">{% t "level.moderate.label" %}</h3>
+      <p class="mt-1">{% t "levels.moderate.sub" %}</p>
+    </div>
+    <div class="rounded-xl border border-high/40 bg-high-tint p-5">
+      <h3 class="text-lg font-bold text-high">{% t "level.high.label" %}</h3>
+      <p class="mt-1">{% t "levels.high.sub" %}</p>
+    </div>
+  </div>
+  <a href="{% url 'triage:safety' %}" class="mt-4 inline-block font-bold text-sea underline">{% t "nav.levels" %}</a>
+</section>
+
+{# ---------- language + privacy ---------- #}
+<section class="mt-16 grid gap-4 md:grid-cols-2">
+  <div class="rounded-xl border border-sea/15 bg-white p-5">
+    <h2 class="text-lg font-bold">{% t "home.langs_title" %}</h2>
+    <p class="mt-1 text-ink/80">{% t "home.langs_text" %}</p>
+    <p class="mt-3 flex flex-wrap gap-2">
+      {% for l in LANGUAGES %}<span class="rounded-full border border-sea/30 bg-sea-tint px-3 py-1 text-[15px] font-bold">{{ l.native_name }}</span>{% endfor %}
+      <span class="rounded-full border border-sea/30 bg-sea-tint px-3 py-1 text-[15px] font-bold">Singlish</span>
+    </p>
+  </div>
+  <div class="rounded-xl border border-sea/15 bg-white p-5">
+    <h2 class="text-lg font-bold">{% t "home.privacy_title" %}</h2>
+    <p class="mt-1 text-ink/80">{% t "home.privacy_text" %}</p>
+  </div>
+</section>
+
+{# ---------- closing call to action ---------- #}
+<section class="mt-16 rounded-2xl bg-sea px-6 py-10 text-center text-white md:py-14">
+  <h2 class="text-2xl font-bold md:text-3xl">{% t "home.final_title" %}</h2>
+  <a href="{% url 'triage:chat' %}" class="mt-6 inline-block rounded-md bg-white px-7 py-4 text-lg font-bold text-sea hover:bg-sea-tint">{% t "home.cta_chat" %}</a>
+</section>
+{% endblock %}

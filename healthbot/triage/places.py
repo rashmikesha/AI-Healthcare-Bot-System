@@ -1,18 +1,34 @@
-"""Nearby healthcare lookup using the Google Places API (New) - Text Search.
+"""Nearby healthcare lookup.
 
+Providers (tried in this order):
+  1. Google Places API (New) - Text Search, when GOOGLE_PLACES_API_KEY is set.
+  2. OpenStreetMap (Overpass API + Nominatim geocoder) - free, no key. Used when there is no Google key, or Google fails.
+
+Every result carries lat/lng so the page can draw it on a map.
 Privacy: coordinates / area text are used only for the single request and are never stored or logged."""
 import math
+from urllib.parse import quote_plus
 
 import requests
 from django.conf import settings
 
-ENDPOINT = "https://places.googleapis.com/v1/places:searchText"
-FIELDS = ",".join([
+GOOGLE_ENDPOINT = "https://places.googleapis.com/v1/places:searchText"
+GOOGLE_FIELDS = ",".join([
     "places.id", "places.displayName", "places.formattedAddress", "places.location",
     "places.nationalPhoneNumber", "places.rating", "places.userRatingCount",
     "places.currentOpeningHours.openNow", "places.googleMapsUri",
 ])
 QUERY = {"hospital": "hospital", "clinic": "medical clinic", "pharmacy": "pharmacy"}
+
+OVERPASS_URLS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
+USER_AGENT = "AIHealthcareBot/1.0 (ICT Expo student project; general health guidance prototype)"
+OSM_FILTERS = {
+    "hospital": ['["amenity"="hospital"]'],
+    "clinic": ['["amenity"="clinic"]', '["amenity"="doctors"]', '["healthcare"="clinic"]'],
+    "pharmacy": ['["amenity"="pharmacy"]', '["healthcare"="pharmacy"]'],
+}
+MAX_RESULTS = 15
 
 
 class PlacesError(Exception):
@@ -28,33 +44,29 @@ def haversine_km(lat1, lng1, lat2, lng2):
 
 
 def maps_fallback_url(kind, lat=None, lng=None, area=None):
-    from urllib.parse import quote_plus
     q = QUERY.get(kind, kind)
     if lat is not None and lng is not None:
         return f"https://www.google.com/maps/search/{quote_plus(q)}/@{lat:.5f},{lng:.5f},14z"
     return f"https://www.google.com/maps/search/{quote_plus(q + ' near ' + (area or 'Sri Lanka'))}"
 
 
-def search_facilities(kind, lat=None, lng=None, area=None, radius_m=5000, limit=10, language="en"):
-    if kind not in QUERY:
-        raise PlacesError("err.unknown_type")
-    if not settings.GOOGLE_PLACES_API_KEY:
-        raise PlacesError("err.places_key")
-    body = {"maxResultCount": limit, "languageCode": language or "en", "regionCode": "LK"}
+def directions_url(lat, lng):
+    return f"https://www.google.com/maps/dir/?api=1&destination={lat:.6f},{lng:.6f}"
+
+
+# ----------------------------------------------------------------------------- Google
+def _google(kind, lat, lng, area, radius_m, language):
+    body = {"maxResultCount": 20, "languageCode": language or "en", "regionCode": "LK"}
     if lat is not None and lng is not None:
         body["textQuery"] = QUERY[kind]
-        body["locationBias"] = {"circle": {"center": {"latitude": lat, "longitude": lng}, "radius": float(radius_m)}}
+        body["locationBias"] = {"circle": {"center": {"latitude": lat, "longitude": lng}, "radius": float(min(radius_m, 50000))}}
         body["rankPreference"] = "DISTANCE"
-    elif area:
-        body["textQuery"] = f"{QUERY[kind]} near {area}, Sri Lanka"
     else:
-        raise PlacesError("err.provide_location")
+        body["textQuery"] = f"{QUERY[kind]} near {area}, Sri Lanka"
     try:
-        resp = requests.post(ENDPOINT, json=body, timeout=8, headers={
-            "Content-Type": "application/json",
-            "X-Goog-Api-Key": settings.GOOGLE_PLACES_API_KEY,
-            "X-Goog-FieldMask": FIELDS,
-        })
+        resp = requests.post(GOOGLE_ENDPOINT, json=body, timeout=8, headers={
+            "Content-Type": "application/json", "X-Goog-Api-Key": settings.GOOGLE_PLACES_API_KEY,
+            "X-Goog-FieldMask": GOOGLE_FIELDS})
     except requests.RequestException:
         raise PlacesError("err.places_unreachable")
     if resp.status_code != 200:
@@ -62,18 +74,108 @@ def search_facilities(kind, lat=None, lng=None, area=None, radius_m=5000, limit=
     results = []
     for p in resp.json().get("places", []):
         loc = p.get("location") or {}
-        dist = None
-        if lat is not None and lng is not None and "latitude" in loc:
-            dist = round(haversine_km(lat, lng, loc["latitude"], loc["longitude"]), 1)
+        if "latitude" not in loc:
+            continue
+        plat, plng = loc["latitude"], loc["longitude"]
+        dist = round(haversine_km(lat, lng, plat, plng), 1) if lat is not None else None
         results.append({
-            "name": (p.get("displayName") or {}).get("text", "Unnamed place"),
-            "address": p.get("formattedAddress", ""),
-            "phone": p.get("nationalPhoneNumber", ""),
-            "rating": p.get("rating"),
-            "open_now": (p.get("currentOpeningHours") or {}).get("openNow"),
-            "maps_url": p.get("googleMapsUri", ""),
-            "distance_km": dist,
-        })
-    if lat is not None:
-        results.sort(key=lambda r: (r["distance_km"] is None, r["distance_km"] or 0))
+            "name": (p.get("displayName") or {}).get("text", "-"), "address": p.get("formattedAddress", ""),
+            "phone": p.get("nationalPhoneNumber", ""), "rating": p.get("rating"),
+            "open_now": (p.get("currentOpeningHours") or {}).get("openNow"), "hours": "",
+            "lat": plat, "lng": plng, "distance_km": dist,
+            "maps_url": directions_url(plat, plng)})
     return results
+
+
+# ----------------------------------------------------------------------------- OpenStreetMap
+def geocode(area, language="en"):
+    """City / area name -> (lat, lng) using OpenStreetMap's Nominatim."""
+    try:
+        resp = requests.get(NOMINATIM_URL, timeout=10, headers={"User-Agent": USER_AGENT},
+                            params={"q": f"{area}, Sri Lanka", "format": "jsonv2", "limit": 1, "countrycodes": "lk",
+                                    "accept-language": language or "en"})
+    except requests.RequestException:
+        raise PlacesError("err.search_unavailable")
+    if resp.status_code != 200:
+        raise PlacesError("err.search_unavailable")
+    hits = resp.json()
+    if not hits:
+        raise PlacesError("err.area_not_found")
+    return float(hits[0]["lat"]), float(hits[0]["lon"])
+
+
+def _overpass_query(kind, lat, lng, radius_m):
+    parts = "".join(f"nwr{flt}(around:{int(radius_m)},{lat:.6f},{lng:.6f});" for flt in OSM_FILTERS[kind])
+    return f"[out:json][timeout:20];({parts});out center tags 120;"
+
+
+def _overpass(query):
+    for url in OVERPASS_URLS:
+        try:
+            resp = requests.post(url, data={"data": query}, timeout=25, headers={"User-Agent": USER_AGENT})
+        except requests.RequestException:
+            continue
+        if resp.status_code == 200:
+            try:
+                return resp.json().get("elements", [])
+            except ValueError:
+                continue
+    raise PlacesError("err.search_unavailable")
+
+
+def parse_overpass(elements, lat, lng, language="en"):
+    """OSM elements -> result dicts, nearest first. Unnamed places are skipped (they are not useful to a patient)."""
+    seen, results = set(), []
+    for el in elements:
+        tags = el.get("tags") or {}
+        name = tags.get(f"name:{language}") or tags.get("name") or tags.get("name:en") or ""
+        if not name:
+            continue
+        plat = el.get("lat", (el.get("center") or {}).get("lat"))
+        plng = el.get("lon", (el.get("center") or {}).get("lon"))
+        if plat is None or plng is None:
+            continue
+        key = (name.lower(), round(plat, 4), round(plng, 4))
+        if key in seen:
+            continue
+        seen.add(key)
+        street = " ".join(x for x in [tags.get("addr:housenumber"), tags.get("addr:street")] if x)
+        town = tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:suburb") or ""
+        phone = (tags.get("phone") or tags.get("contact:phone") or "").split(";")[0].strip()
+        results.append({
+            "name": name, "address": ", ".join(x for x in [street, town] if x), "phone": phone, "rating": None,
+            "open_now": None, "hours": tags.get("opening_hours", ""), "lat": plat, "lng": plng,
+            "distance_km": round(haversine_km(lat, lng, plat, plng), 1), "maps_url": directions_url(plat, plng)})
+    results.sort(key=lambda r: r["distance_km"])
+    return results[:MAX_RESULTS]
+
+
+def _osm(kind, lat, lng, area, radius_m, language):
+    if lat is None or lng is None:
+        lat, lng = geocode(area, language)
+    results = parse_overpass(_overpass(_overpass_query(kind, lat, lng, radius_m)), lat, lng, language)
+    expanded = False
+    if len(results) < 3 and radius_m < 30000:            # nothing close by: widen once
+        wider = min(radius_m * 3, 30000)
+        results = parse_overpass(_overpass(_overpass_query(kind, lat, lng, wider)), lat, lng, language)
+        expanded = True
+    return results, {"lat": lat, "lng": lng}, expanded
+
+
+# ----------------------------------------------------------------------------- public entry point
+def search_facilities(kind, lat=None, lng=None, area=None, radius_m=5000, language="en"):
+    """Returns {"results": [...], "center": {lat, lng} | None, "source": "google" | "osm", "expanded": bool}."""
+    if kind not in QUERY:
+        raise PlacesError("err.unknown_type")
+    if (lat is None or lng is None) and not area:
+        raise PlacesError("err.provide_location")
+    center = {"lat": lat, "lng": lng} if lat is not None and lng is not None else None
+    if settings.GOOGLE_PLACES_API_KEY:
+        try:
+            results = _google(kind, lat, lng, area, radius_m, language)
+            if results:
+                return {"results": results[:MAX_RESULTS], "center": center, "source": "google", "expanded": False}
+        except PlacesError:
+            pass                                          # fall back to OpenStreetMap
+    results, center, expanded = _osm(kind, lat, lng, area, radius_m, language)
+    return {"results": results, "center": center, "source": "osm", "expanded": expanded}
