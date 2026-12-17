@@ -55,9 +55,17 @@
   var map = null, layer = null, pins = [], items = [], active = -1;
   function initMap() {
     if (!window.L) { mapEl.classList.add('hidden'); mapOff.classList.remove('hidden'); return; }
-    map = L.map(mapEl, { scrollWheelZoom: false }).setView([7.8731, 80.7718], 7);   // all of Sri Lanka
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    var lkBounds = L.latLngBounds([5.85, 79.80], [9.85, 81.90]);
+    map = L.map(mapEl, {
+      scrollWheelZoom: false,
+      maxBounds: lkBounds,
+      maxBoundsViscosity: 1.0,
+      minZoom: 9,
+      maxZoom: 18
+    }).setView([7.8731, 80.7718], 9);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri'
     }).addTo(map);
     layer = L.layerGroup().addTo(map);
   }

@@ -20,9 +20,13 @@ GOOGLE_FIELDS = ",".join([
 ])
 QUERY = {"hospital": "hospital", "clinic": "medical clinic", "pharmacy": "pharmacy"}
 
-OVERPASS_URLS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
-USER_AGENT = "AIHealthcareBot/1.0 (ICT Expo student project; general health guidance prototype)"
+USER_AGENT = "AIHealthcareBot-ICTExpo/1.0 (contact: rashmikesha.ict@gmail.com)"
 OSM_FILTERS = {
     "hospital": ['["amenity"="hospital"]'],
     "clinic": ['["amenity"="clinic"]', '["amenity"="doctors"]', '["healthcare"="clinic"]'],
@@ -89,20 +93,51 @@ def _google(kind, lat, lng, area, radius_m, language):
 
 # ----------------------------------------------------------------------------- OpenStreetMap
 def geocode(area, language="en"):
-    """City / area name -> (lat, lng) using OpenStreetMap's Nominatim."""
+    """City / area name -> (lat, lng) using Nominatim with Photon fallback."""
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    # 1. Try Nominatim
     try:
-        resp = requests.get(NOMINATIM_URL, timeout=10, headers={"User-Agent": USER_AGENT},
-                            params={"q": f"{area}, Sri Lanka", "format": "jsonv2", "limit": 1, "countrycodes": "lk",
-                                    "accept-language": language or "en"})
-    except requests.RequestException:
-        raise PlacesError("err.search_unavailable")
-    if resp.status_code != 200:
-        raise PlacesError("err.search_unavailable")
-    hits = resp.json()
-    if not hits:
-        raise PlacesError("err.area_not_found")
-    return float(hits[0]["lat"]), float(hits[0]["lon"])
+        resp = requests.get(
+            NOMINATIM_URL,
+            timeout=10,
+            headers=headers,
+            params={
+                "q": f"{area}, Sri Lanka",
+                "format": "jsonv2",
+                "limit": 1,
+                "countrycodes": "lk",
+                "accept-language": language or "en",
+            },
+        )
+        if resp.status_code == 200:
+            hits = resp.json()
+            if hits:
+                return float(hits[0]["lat"]), float(hits[0]["lon"])
+    except (requests.RequestException, ValueError, KeyError):
+        pass
 
+    # 2. Fallback: Photon geocoder (free, no API key, OSM data)
+    try:
+        resp = requests.get(
+            "https://photon.komoot.io/api/",
+            timeout=10,
+            headers=headers,
+            params={"q": f"{area}, Sri Lanka", "limit": 5},
+        )
+        if resp.status_code == 200:
+            features = resp.json().get("features", [])
+            for f in features:
+                props = f.get("properties") or {}
+                coords = (f.get("geometry") or {}).get("coordinates") or []
+                if len(coords) >= 2 and props.get("countrycode", "").upper() in ("LK", ""):
+                    return float(coords[1]), float(coords[0])
+            if features:
+                coords = features[0]["geometry"]["coordinates"]
+                return float(coords[1]), float(coords[0])
+    except (requests.RequestException, ValueError, KeyError, IndexError):
+        raise PlacesError("err.search_unavailable")
+
+    raise PlacesError("err.area_not_found")
 
 def _overpass_query(kind, lat, lng, radius_m):
     parts = "".join(f"nwr{flt}(around:{int(radius_m)},{lat:.6f},{lng:.6f});" for flt in OSM_FILTERS[kind])
@@ -150,16 +185,69 @@ def parse_overpass(elements, lat, lng, language="en"):
     return results[:MAX_RESULTS]
 
 
+def _photon_nearby_fallback(kind, lat, lng, area, language="en"):
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    q_word = QUERY.get(kind, kind)
+    query_text = f"{q_word} {area} Sri Lanka" if area else f"{q_word} Sri Lanka"
+    try:
+        resp = requests.get(
+            "https://photon.komoot.io/api/",
+            timeout=10,
+            headers=headers,
+            params={"q": query_text, "lat": lat, "lon": lng, "limit": MAX_RESULTS},
+        )
+        if resp.status_code != 200:
+            return []
+        seen, results = set(), []
+        for feat in resp.json().get("features", []):
+            props = feat.get("properties") or {}
+            coords = (feat.get("geometry") or {}).get("coordinates") or []
+            if len(coords) < 2:
+                continue
+            plng, plat = float(coords[0]), float(coords[1])
+            name = props.get("name") or ""
+            if not name:
+                continue
+            key = (name.lower(), round(plat, 4), round(plng, 4))
+            if key in seen:
+                continue
+            seen.add(key)
+            addr_parts = [p for p in [props.get("street"), props.get("city") or props.get("district")] if p]
+            results.append({
+                "name": name,
+                "address": ", ".join(addr_parts),
+                "phone": "",
+                "rating": None,
+                "open_now": None,
+                "hours": "",
+                "lat": plat,
+                "lng": plng,
+                "distance_km": round(haversine_km(lat, lng, plat, plng), 1),
+                "maps_url": directions_url(plat, plng),
+            })
+        results.sort(key=lambda r: r["distance_km"])
+        return results[:MAX_RESULTS]
+    except (requests.RequestException, ValueError, KeyError, IndexError):
+        return []
+
+
 def _osm(kind, lat, lng, area, radius_m, language):
     if lat is None or lng is None:
         lat, lng = geocode(area, language)
-    results = parse_overpass(_overpass(_overpass_query(kind, lat, lng, radius_m)), lat, lng, language)
-    expanded = False
-    if len(results) < 3 and radius_m < 30000:            # nothing close by: widen once
-        wider = min(radius_m * 3, 30000)
-        results = parse_overpass(_overpass(_overpass_query(kind, lat, lng, wider)), lat, lng, language)
-        expanded = True
-    return results, {"lat": lat, "lng": lng}, expanded
+    try:
+        elements = _overpass(_overpass_query(kind, lat, lng, radius_m))
+        results = parse_overpass(elements, lat, lng, language)
+        expanded = False
+        if len(results) < 3 and radius_m < 30000:
+            wider = min(radius_m * 3, 30000)
+            results = parse_overpass(_overpass(_overpass_query(kind, lat, lng, wider)), lat, lng, language)
+            expanded = True
+        return results, {"lat": lat, "lng": lng}, expanded
+    except PlacesError:
+        fallback_results = _photon_nearby_fallback(kind, lat, lng, area, language)
+        if fallback_results:
+            return fallback_results, {"lat": lat, "lng": lng}, True
+        raise
 
 
 # ----------------------------------------------------------------------------- public entry point
