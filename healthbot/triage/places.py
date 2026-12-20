@@ -7,11 +7,12 @@ Providers (tried in this order):
 Every result carries lat/lng so the page can draw it on a map.
 Privacy: coordinates / area text are used only for the single request and are never stored or logged."""
 import math
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import quote_plus
 
 import requests
 from django.conf import settings
-
+from django.core.cache import cache
 GOOGLE_ENDPOINT = "https://places.googleapis.com/v1/places:searchText"
 GOOGLE_FIELDS = ",".join([
     "places.id", "places.displayName", "places.formattedAddress", "places.location",
@@ -92,14 +93,11 @@ def _google(kind, lat, lng, area, radius_m, language):
 
 
 # ----------------------------------------------------------------------------- OpenStreetMap
-def geocode(area, language="en"):
-    """City / area name -> (lat, lng) using Nominatim with Photon fallback."""
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
-    # 1. Try Nominatim
+def _geocode_nominatim(area, language, headers):
     try:
         resp = requests.get(
             NOMINATIM_URL,
-            timeout=10,
+            timeout=4,
             headers=headers,
             params={
                 "q": f"{area}, Sri Lanka",
@@ -114,13 +112,15 @@ def geocode(area, language="en"):
             if hits:
                 return float(hits[0]["lat"]), float(hits[0]["lon"])
     except (requests.RequestException, ValueError, KeyError):
-        pass
+        return None
+    return None
 
-    # 2. Fallback: Photon geocoder (free, no API key, OSM data)
+
+def _geocode_photon(area, headers):
     try:
         resp = requests.get(
             "https://photon.komoot.io/api/",
-            timeout=10,
+            timeout=4,
             headers=headers,
             params={"q": f"{area}, Sri Lanka", "limit": 5},
         )
@@ -135,7 +135,28 @@ def geocode(area, language="en"):
                 coords = features[0]["geometry"]["coordinates"]
                 return float(coords[1]), float(coords[0])
     except (requests.RequestException, ValueError, KeyError, IndexError):
-        raise PlacesError("err.search_unavailable")
+        return None
+    return None
+
+
+def geocode(area, language="en"):
+    """City / area name -> (lat, lng) racing Nominatim and Photon (cached)."""
+    cache_key = f"hb_geo:{(language or 'en').lower()}:{area.strip().lower()}"
+    cached = cache.get(cache_key)
+    if cached:
+        return cached
+
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futs = [
+            pool.submit(_geocode_nominatim, area, language, headers),
+            pool.submit(_geocode_photon, area, headers),
+        ]
+        for fut in as_completed(futs):
+            coords = fut.result()
+            if coords:
+                cache.set(cache_key, coords, timeout=86400)
+                return coords
 
     raise PlacesError("err.area_not_found")
 
@@ -144,17 +165,23 @@ def _overpass_query(kind, lat, lng, radius_m):
     return f"[out:json][timeout:20];({parts});out center tags 120;"
 
 
-def _overpass(query):
-    for url in OVERPASS_URLS:
-        try:
-            resp = requests.post(url, data={"data": query}, timeout=25, headers={"User-Agent": USER_AGENT})
-        except requests.RequestException:
-            continue
+def _overpass_single(url, query):
+    try:
+        resp = requests.post(url, data={"data": query}, timeout=6, headers={"User-Agent": USER_AGENT})
         if resp.status_code == 200:
-            try:
-                return resp.json().get("elements", [])
-            except ValueError:
-                continue
+            return resp.json().get("elements", [])
+    except (requests.RequestException, ValueError):
+        return None
+    return None
+
+
+def _overpass(query):
+    with ThreadPoolExecutor(max_workers=len(OVERPASS_URLS)) as pool:
+        futures = [pool.submit(_overpass_single, url, query) for url in OVERPASS_URLS]
+        for fut in as_completed(futures):
+            elements = fut.result()
+            if elements is not None:
+                return elements
     raise PlacesError("err.search_unavailable")
 
 

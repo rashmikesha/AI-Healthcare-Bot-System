@@ -124,6 +124,14 @@
       var row = el('p', 'mt-1 flex flex-wrap gap-x-4 text-[15px]');
       var dir = el('a', 'font-bold text-sea underline', T('fin.directions')); dir.href = r.maps_url; dir.target = '_blank'; dir.rel = 'noopener';
       row.appendChild(dir);
+
+      var query = [r.name, r.address, 'Sri Lanka'].filter(Boolean).join(' ');
+      var info = el('a', 'font-bold text-sea underline', 'More info');
+      info.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+      info.target = '_blank';
+      info.rel = 'noopener';
+      row.appendChild(info);
+
       if (r.phone) { var t = el('a', 'font-bold text-sea underline', T('fin.call', { p: r.phone })); t.href = 'tel:' + r.phone.replace(/[^+\d]/g, ''); row.appendChild(t); }
       body.appendChild(row);
       li.appendChild(badge); li.appendChild(body);
@@ -144,13 +152,20 @@
     }
   }
 
+  var activeController = null;
   function search() {
     if (!last) return;
+    if (activeController) { try { activeController.abort(); } catch (e) {} }
+    activeController = window.AbortController ? new AbortController() : null;
+
     list.innerHTML = ''; fallback.innerHTML = '';
     status.textContent = T('fin.searching');
     var p = new URLSearchParams({ type: kind, radius: radius });
     if (last.area) p.set('area', last.area); else { p.set('lat', last.lat); p.set('lng', last.lng); }
-    fetch(api + '?' + p.toString(), { headers: { Accept: 'application/json' } })
+    fetch(api + '?' + p.toString(), {
+      headers: { Accept: 'application/json' },
+      signal: activeController ? activeController.signal : undefined
+    })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         if (x.d.fallback_url) {
@@ -161,7 +176,10 @@
         if (!x.ok) { status.textContent = x.d.error || T('chat.err_generic'); return; }
         render(x.d);
       })
-      .catch(function () { status.textContent = T('fin.load_err'); });
+      .catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        status.textContent = T('fin.load_err');
+      });
   }
 
   kindButtons.forEach(function (b) {
@@ -171,12 +189,44 @@
   root.querySelector('[data-use-location]').addEventListener('click', function () {
     if (!navigator.geolocation) { status.textContent = T('fin.no_geo'); return; }
     status.textContent = T('fin.wait_perm');
-    navigator.geolocation.getCurrentPosition(function (pos) {
+
+    var areaInput = root.querySelector('[data-area-form] input[name="area"]');
+    var finished = false;
+
+    function onSuccess(pos) {
+      if (finished) return;
+      finished = true;
+      if (areaInput) areaInput.value = '';
       last = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       search();
-    }, function () {
+    }
+
+    function onFail(err, retried) {
+      if (finished) return;
+      // Permission denied (code 1) nam aye try karala wadak na
+      if (err && err.code === 1) {
+        finished = true;
+        status.textContent = T('fin.geo_denied');
+        return;
+      }
+      // Timeout / unavailable nam Wi-Fi/Network location eken retry karanawa
+      if (!retried) {
+        navigator.geolocation.getCurrentPosition(
+          onSuccess,
+          function (err2) { onFail(err2, true); },
+          { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+        );
+        return;
+      }
+      finished = true;
       status.textContent = T('fin.geo_denied');
-    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      onSuccess,
+      function (err) { onFail(err, false); },
+      { enableHighAccuracy: true, timeout: 5000, maximumAge: 30000 }
+    );
   });
 
   root.querySelector('[data-area-form]').addEventListener('submit', function (e) {
