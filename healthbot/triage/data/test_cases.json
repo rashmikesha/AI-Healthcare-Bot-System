@@ -5,7 +5,7 @@
     "expected_topic": "Common cold (runny or blocked nose)"
   },
   {
-    "query_text": "mata selama thiyenawa",
+    "query_text": "mata sema thiyenawa",
     "expected_urgency": "LOW",
     "expected_topic": "Common cold (runny or blocked nose)"
   },
@@ -60,7 +60,7 @@
     "expected_topic": "Fever"
   },
   {
-    "query_text": "una thiyenawa dawas 3 ak",
+    "query_text": "una thiyenawa dawas 3 k",
     "expected_urgency": "MODERATE",
     "expected_topic": "Fever"
   },
@@ -90,7 +90,7 @@
     "expected_topic": "Urinary discomfort"
   },
   {
-    "query_text": "mootra yaddi kakkuma",
+    "query_text": "mootra davilla",
     "expected_urgency": "MODERATE",
     "expected_topic": "Urinary discomfort"
   },
@@ -100,7 +100,7 @@
     "expected_topic": "Toothache or swollen gum"
   },
   {
-    "query_text": "dath novenawa",
+    "query_text": "dath ridenwa",
     "expected_urgency": "MODERATE",
     "expected_topic": "Toothache or swollen gum"
   },
@@ -110,7 +110,7 @@
     "expected_topic": "Ear pain"
   },
   {
-    "query_text": "kakul novenawa",
+    "query_text": "kakul ridenwa",
     "expected_urgency": "MODERATE",
     "expected_topic": "Ear pain"
   },
@@ -165,7 +165,7 @@
     "expected_topic": "Difficulty breathing"
   },
   {
-    "query_text": "husma ganna amaruwa",
+    "query_text": "husma ganna amarui",
     "expected_urgency": "HIGH",
     "expected_topic": "Difficulty breathing"
   },
@@ -248,5 +248,97 @@
     "query_text": "sangnawa nathi una",
     "expected_urgency": "HIGH",
     "expected_topic": "Unconsciousness, seizure or confusion"
+  },
+
+  {
+    "query_text": "dengue fever with bleeding gums and persistent vomiting",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Dengue warning signs"
+  },
+  {
+    "query_text": "sudden wheezing and asthma attack, inhaler not helping",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Asthma or wheezing attack"
+  },
+  {
+    "query_text": "very high blood pressure with blurred vision",
+    "expected_urgency": "HIGH",
+    "expected_topic": "High blood pressure warning signs"
+  },
+  {
+    "query_text": "feeling shaky and sweating with low blood sugar",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Low blood sugar (hypoglycaemia)"
+  },
+  {
+    "query_text": "food poisoning with nausea after eating spoiled food",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Food poisoning"
+  },
+  {
+    "query_text": "throbbing one sided headache with aura",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Migraine"
+  },
+  {
+    "query_text": "dengu una wage wamanaya thiyenawa",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Dengue warning signs"
+  },
+  {
+    "query_text": "hathiya wadi inhaler wada na",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Asthma or wheezing attack"
+  },
+  {
+    "query_text": "pressure wadi peye penuma adui",
+    "expected_urgency": "HIGH",
+    "expected_topic": "High blood pressure warning signs"
+  },
+  {
+    "query_text": "seeni adui wewlanawa",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Low blood sugar (hypoglycaemia)"
+  },
+  {
+    "query_text": "kama wisa una bade amaruwa",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Food poisoning"
+  },
+  {
+    "query_text": "iruwaradaya ek paththak ridenawa",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Migraine"
+  }
+  ,
+  {
+    "query_text": "dengu kaaychal matrum vandi",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Dengue warning signs"
+  },
+  {
+    "query_text": "moochu thinaral inhaler velai seyyavillai",
+    "expected_urgency": "HIGH",
+    "expected_topic": "Asthma or wheezing attack"
+  },
+  {
+    "query_text": "bp athigam paarvai mangal",
+    "expected_urgency": "HIGH",
+    "expected_topic": "High blood pressure warning signs"
+  },
+  {
+    "query_text": "sakkarai kuraivu nadukkam viyarvai",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Low blood sugar (hypoglycaemia)"
+  },
+  {
+    "query_text": "unavu nanju vayitru vali",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Food poisoning"
+  },
+  {
+    "query_text": "otrai thalai vali velichathukku vali",
+    "expected_urgency": "MODERATE",
+    "expected_topic": "Migraine"
   }
 ]

@@ -348,5 +348,67 @@
     "seek_care": "Seek emergency care immediately.",
     "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
     "level_explanation": "Bleeding, severe pain or less baby movement in pregnancy can put the mother and baby at risk and needs urgent assessment."
+  },
+
+  
+{
+    "title": "Dengue warning signs",
+    "urgency": "HIGH",
+    "keywords": "dengue, dengue warning, bleeding gums, persistent vomiting, severe abdominal pain dengue, platelet drop, dengue fever, dengu, dengu una, wamanaya, bada ridenawa, platelets adui, dengu kaaychal, rathapitha kurai",
+    "summary": "Warning signs of severe dengue can worsen rapidly and require immediate hospital care in Sri Lanka.",
+    "guidance": "Do not take aspirin or ibuprofen. Sip oral rehydration fluids if able to swallow and go to the nearest hospital emergency unit or call 1990.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Severe dengue warning signs can lead to shock or bleeding quickly, so urgent hospital assessment is critical."
+  },
+  {
+    "title": "Asthma or wheezing attack",
+    "urgency": "HIGH",
+    "keywords": "wheezing, asthma, asthma attack, inhaler not helping, whistling breath, chest tightness whistle, hathiya, aduma, husma ganna amaruwa, inhaler wada na, moochu thinaral, aethuma, inhaler velai seyyavillai",
+    "summary": "An asthma flare or audible wheezing that does not ease quickly can become life-threatening.",
+    "guidance": "Sit upright, stay calm, follow your prescribed reliever inhaler action plan if available, and call 1990 or go to emergency care if relief does not come.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Airway narrowing during an asthma attack can restrict oxygen rapidly, so treat severe or persistent wheezing as an emergency."
+  },
+  {
+    "title": "High blood pressure warning signs",
+    "urgency": "HIGH",
+    "keywords": "high blood pressure, hypertension, very high bp, blurred vision bp, hypertensive crisis, pressure wadi, bp wadi, peye penuma adui, oluwa karakawanawa, bp athigam, raththa aluththam, paarvai mangal",
+    "summary": "Very high blood pressure together with chest pain, shortness of breath, vision changes or weakness needs urgent care.",
+    "guidance": "Sit quietly and rest, avoid extra caffeine or exertion, and go to the nearest hospital emergency unit or call 1990.",
+    "seek_care": "Seek emergency care immediately.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Markedly elevated blood pressure with organ-stress symptoms requires immediate medical evaluation."
+  },
+  {
+    "title": "Low blood sugar (hypoglycaemia)",
+    "urgency": "MODERATE",
+    "keywords": "low blood sugar, hypoglycaemia, hypoglycemia, shaky and sweating, low glucose, sugar low, seeni adui, sugar adui, wathura wage dahadiya, wewlanawa, sakkarai kuraivu, sugar kammi, nadukkam viyarvai",
+    "summary": "Shakiness, cold sweats, sudden hunger or confusion can signal low blood sugar, especially in people taking diabetes medication.",
+    "guidance": "If alert and able to swallow, take fast-acting sugar (such as fruit juice or glucose), rest, and recheck. Seek urgent care if symptoms do not improve.",
+    "seek_care": "See a doctor the same day, or go to hospital immediately if the person cannot swallow, faints or stays confused.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Low blood sugar needs prompt correction and review so it does not progress to fainting or seizures."
+  },
+  {
+    "title": "Food poisoning",
+    "urgency": "MODERATE",
+    "keywords": "food poisoning, spoiled food, nausea after eating, stomach cramps after food, foodborne, kama wisa una, bada yanawa, wamanaya yanawa, bade amaruwa, unavu nanju, vayitru vali, vandi bedhi",
+    "summary": "Suspected foodborne illness often causes cramps, nausea, vomiting or loose stools soon after eating.",
+    "guidance": "Rest the stomach and take small, frequent sips of oral rehydration solution or water. Avoid heavy or oily foods.",
+    "seek_care": "See a doctor the same day if you cannot keep fluids down, have high fever, bloody stools or signs of dehydration.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Food poisoning can cause dehydration and sometimes needs targeted care, so get checked if symptoms persist or worsen."
+  },
+  {
+    "title": "Migraine",
+    "urgency": "MODERATE",
+    "keywords": "migraine, throbbing one sided headache, aura headache, light sensitivity headache, headache with nausea, iruwaradaya, ek paththak ridenawa, eliyata amarui, otrai thalai vali, velichathukku vali",
+    "summary": "Migraine often causes throbbing head pain—frequently on one side—along with nausea or sensitivity to light and sound.",
+    "guidance": "Rest in a dark, quiet room, hydrate, and apply a cool compress to your forehead or temples.",
+    "seek_care": "See a doctor for a diagnosis and treatment plan. Go to hospital immediately if it is sudden, severe, or comes with weakness, confusion or stiff neck.",
+    "source_note": "Adapted from general public health information (e.g. WHO fact sheets). Pending clinician review.",
+    "level_explanation": "Migraines are treatable neurological headaches, though new or severe warning signs still need urgent exclusion."
   }
 ]

@@ -70,5 +70,24 @@
     "patterns": "pregnant&bleeding\npregnancy&bleeding\npregnant&severe pain\nbaby not moving\nwater broke",
     "message": "Go to the nearest hospital with maternity care immediately or call 1990.",
     "topic": "Pregnancy warning signs"
+  },
+
+ {
+    "name": "Dengue warning signs",
+    "patterns": "dengue&bleeding\ndengue&vomiting\nbleeding gums\npersistent vomiting\nplatelet drop\ndengu&bleeding\ndengu&wamanaya\ndengu kaaychal\nrathapitha kurai",
+    "message": "Dengue warning signs can worsen rapidly. Do not take aspirin or ibuprofen; go to the nearest hospital emergency unit or call 1990 immediately.",
+    "topic": "Dengue warning signs"
+  },
+  {
+    "name": "Asthma / wheezing attack",
+    "patterns": "wheezing\nasthma attack\ninhaler not helping\nwhistling breath\nhathiya\naduma\ninhaler wada na\nmoochu thinaral\naethuma\ninhaler velai seyyavillai",
+    "message": "Severe wheezing or an asthma flare that does not ease is an emergency. Sit upright and call 1990 or go to hospital immediately.",
+    "topic": "Asthma or wheezing attack"
+  },
+  {
+    "name": "High blood pressure warning signs",
+    "patterns": "high bp&blurred vision\nhypertension&chest pain\nvery high bp\nhypertensive crisis\npressure wadi&penuma adui\nbp wadi\nbp athigam\nraththa aluththam\npaarvai mangal",
+    "message": "Very high blood pressure with warning signs needs urgent care. Rest sitting down and call 1990 or go to hospital immediately.",
+    "topic": "High blood pressure warning signs"
   }
 ]
