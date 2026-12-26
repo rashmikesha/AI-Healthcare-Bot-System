@@ -1,5 +1,5 @@
 # AI Healthcare Bot System
-TICT3153 Software Engineering, Individual Project for ICT Expo 5.0
+TICT3153 Software Engineering, Individual Project
 S.A.M.S.R. Jayawardhana, 2022/ICTS/109
 
 A mobile-responsive Django web prototype that gives **general health information and basic triage guidance**
