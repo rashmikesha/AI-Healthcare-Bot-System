@@ -8,6 +8,7 @@ from django.db.models import Count, Max
 from .models import EvaluationRun, KeywordMapping, KnowledgeEntry, LabelledTestCase, RedFlagRule
 from .nlp.engine import TriageEngine
 from .nlp.evaluation import evaluate
+from .nlp.loader import load
 
 _lock = threading.Lock()
 _cache = {"engine": None, "fingerprint": None}
@@ -32,12 +33,48 @@ def _build():
     return TriageEngine(entries, mappings, rules)
 
 
+def _seed_engine_data():
+    entries = []
+    for idx, e in enumerate(load("knowledge_base.json"), start=1):
+        row = dict(e)
+        row.setdefault("id", idx)
+        row.setdefault("is_active", True)
+        row.setdefault("clinician_reviewed", True)
+        if row.get("is_active", True):
+            entries.append(row)
+
+    mappings = [
+        {
+            "term": m["term"],
+            "english": m["english"],
+            "kind": m.get("kind", "symptom"),
+        }
+        for m in load("keyword_mappings.json")
+        if m.get("is_active", True)
+    ]
+
+    rules = [
+        {
+            "name": r["name"],
+            "patterns": r["patterns"],
+            "message": r["message"],
+        }
+        for r in load("red_flags.json")
+        if r.get("is_active", True)
+    ]
+    return entries, mappings, rules
+
+
 def _fallback_engine():
-    """Stateless fallback when the database is unavailable (e.g., unmigrated serverless /tmp)."""
+    """Stateless fallback using bundled JSON seed data when DB is unavailable."""
     try:
-        return TriageEngine([], [], [])
-    except TypeError:
-        return TriageEngine()
+        entries, mappings, rules = _seed_engine_data()
+        return TriageEngine(entries, mappings, rules)
+    except Exception:
+        try:
+            return TriageEngine([], [], [])
+        except TypeError:
+            return TriageEngine()
 
 
 def get_engine():
