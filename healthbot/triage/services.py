@@ -1,6 +1,8 @@
 """Bridges the Django database and the pure-Python NLP engine."""
+import os
 import threading
 
+from django.db import DatabaseError
 from django.db.models import Count, Max
 
 from .models import EvaluationRun, KeywordMapping, KnowledgeEntry, LabelledTestCase, RedFlagRule
@@ -30,11 +32,40 @@ def _build():
     return TriageEngine(entries, mappings, rules)
 
 
+def _fallback_engine():
+    """Stateless fallback when the database is unavailable (e.g., unmigrated serverless /tmp)."""
+    try:
+        return TriageEngine([], [], [])
+    except TypeError:
+        return TriageEngine()
+
+
 def get_engine():
-    fp = _fingerprint()
+    if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
+        with _lock:
+            if _cache["engine"] is None:
+                try:
+                    fp = _fingerprint()
+                    _cache["engine"], _cache["fingerprint"] = _build(), fp
+                except DatabaseError:
+                    _cache["engine"] = _fallback_engine()
+            return _cache["engine"]
+
+    try:
+        fp = _fingerprint()
+    except DatabaseError:
+        with _lock:
+            if _cache["engine"] is None:
+                _cache["engine"] = _fallback_engine()
+            return _cache["engine"]
+
     with _lock:
         if _cache["engine"] is None or _cache["fingerprint"] != fp:
-            _cache["engine"], _cache["fingerprint"] = _build(), fp
+            try:
+                _cache["engine"], _cache["fingerprint"] = _build(), fp
+            except DatabaseError:
+                if _cache["engine"] is None:
+                    _cache["engine"] = _fallback_engine()
         return _cache["engine"]
 
 
