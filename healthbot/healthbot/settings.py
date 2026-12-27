@@ -58,7 +58,6 @@ TEMPLATES = [{
 }]
 
 WSGI_APPLICATION = "healthbot.wsgi.application"
-
 if os.environ.get("DB_ENGINE", "mysql").lower() == "mysql":
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.mysql",
@@ -69,9 +68,16 @@ if os.environ.get("DB_ENGINE", "mysql").lower() == "mysql":
         "PORT": os.environ.get("DB_PORT", "3306"),
         "OPTIONS": {"charset": "utf8mb4"},
     }}
+elif os.environ.get("VERCEL"):
+    DATABASES = {"default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": Path("/tmp/db.sqlite3"),
+    }}
 else:
-    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
-
+    DATABASES = {"default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }}
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -98,3 +104,5 @@ MAX_SYMPTOM_CHARS = 500
 # Privacy: the app never stores symptom text or user location.
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
+if os.environ.get("VERCEL"):
+    SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
