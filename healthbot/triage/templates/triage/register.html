@@ -1,9 +1,9 @@
 {% extends "triage/base.html" %}
 {% load ui_tags %}
-{% block title %}Register — {% t "app.name" %}{% endblock %}
+{% block title %}{% t "auth.register" %} — {% t "app.name" %}{% endblock %}
 {% block content %}
 <div class="max-w-md mx-auto bg-white border border-sea/15 rounded-xl p-6 shadow-sm">
-  <h1 class="text-2xl font-bold text-sea mb-4">Create Account</h1>
+  <h1 class="text-2xl font-bold text-sea mb-4">{% t "auth.create_account" %}</h1>
   {% if form.errors %}
     <div class="mb-4 p-3 rounded-lg bg-high-tint text-high text-sm">
       {% for field, errors in form.errors.items %}
@@ -16,28 +16,22 @@
   <form method="post" class="space-y-4">
     {% csrf_token %}
     <div>
-      <label class="block text-sm font-bold mb-1" for="id_username">Username</label>
+      <label class="block text-sm font-bold mb-1" for="id_username">{% t "auth.username" %}</label>
       <input type="text" name="username" id="id_username" required autofocus class="w-full rounded-lg border border-ink/30 px-3 py-2">
     </div>
     <div>
-      <label class="block text-sm font-bold mb-1" for="id_password1">Password</label>
+      <label class="block text-sm font-bold mb-1" for="id_password1">{% t "auth.password" %}</label>
       <input type="password" name="password1" id="id_password1" required class="w-full rounded-lg border border-ink/30 px-3 py-2">
     </div>
     <div>
-      <label class="block text-sm font-bold mb-1" for="id_password2">Confirm Password</label>
+      <label class="block text-sm font-bold mb-1" for="id_password2">{% t "auth.confirm_password" %}</label>
       <input type="password" name="password2" id="id_password2" required class="w-full rounded-lg border border-ink/30 px-3 py-2">
     </div>
-    <button type="submit" class="w-full py-2.5 rounded-lg bg-sea hover:bg-sea-dark text-white font-bold">Register</button>
+    <button type="submit" class="w-full py-2.5 rounded-lg bg-sea hover:bg-sea-dark text-white font-bold">{% t "auth.register" %}</button>
   </form>
   <p class="mt-4 text-sm text-ink/80">
-    {% if request.LANGUAGE_CODE == "si" %}
-      දැනටමත් account එකක් තියෙනවද?
-    {% elif request.LANGUAGE_CODE == "ta" %}
-      ஏற்கனவே கணக்கு உள்ளதா?
-    {% else %}
-      Already have an account?
-    {% endif %}
-    <a href="{% url 'triage:login' %}" class="text-sea font-bold underline">Login</a>
+    {% t "auth.have_account" %}
+    <a href="{% url 'triage:login' %}" class="text-sea font-bold underline">{% t "auth.login" %}</a>
   </p>
 </div>
 {% endblock %}

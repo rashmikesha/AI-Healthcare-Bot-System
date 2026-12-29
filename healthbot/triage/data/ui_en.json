@@ -142,5 +142,14 @@
   "err.places_unreachable": "Could not reach the Google Places service. Check your connection and try again.",
   "err.places_error": "The Google Places service returned an error. Check the API key and that Places API (New) is enabled.",
   "err.unknown_type": "Unknown facility type.",
-  "err.provide_location": "Provide your location or an area name."
+  "err.provide_location": "Provide your location or an area name.",
+  "auth.login": "Login",
+  "auth.register": "Register",
+  "auth.create_account": "Create Account",
+  "auth.username": "Username",
+  "auth.password": "Password",
+  "auth.confirm_password": "Confirm Password",
+  "auth.login_error": "Invalid username or password. Please try again.",
+  "auth.no_account": "Don't have an account?",
+  "auth.have_account": "Already have an account?"
 }
