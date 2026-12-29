@@ -19,6 +19,15 @@
     </div>
     <button type="submit" class="w-full py-2.5 rounded-lg bg-sea hover:bg-sea-dark text-white font-bold">Login</button>
   </form>
-  <p class="mt-4 text-sm text-ink/80">Account එකක් නැද්ද? <a href="{% url 'triage:register' %}" class="text-sea font-bold underline">Register</a></p>
+  <p class="mt-4 text-sm text-ink/80">
+    {% if request.LANGUAGE_CODE == "si" %}
+      Account එකක් නැද්ද?
+    {% elif request.LANGUAGE_CODE == "ta" %}
+      கணக்கு இல்லையா?
+    {% else %}
+      Don't have an account?
+    {% endif %}
+    <a href="{% url 'triage:register' %}" class="text-sea font-bold underline">Register</a>
+  </p>
 </div>
 {% endblock %}
