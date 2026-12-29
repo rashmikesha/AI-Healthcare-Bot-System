@@ -71,8 +71,7 @@
     "message": "Go to the nearest hospital with maternity care immediately or call 1990.",
     "topic": "Pregnancy warning signs"
   },
-
- {
+  {
     "name": "Dengue warning signs",
     "patterns": "dengue&bleeding\ndengue&vomiting\nbleeding gums\npersistent vomiting\nplatelet drop\ndengu&bleeding\ndengu&wamanaya\ndengu kaaychal\nrathapitha kurai",
     "message": "Dengue warning signs can worsen rapidly. Do not take aspirin or ibuprofen; go to the nearest hospital emergency unit or call 1990 immediately.",
