@@ -2,6 +2,9 @@ import json
 
 from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -9,9 +12,14 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from . import places
 from .i18n import active_languages, get_lang_code, strings_for
-from .models import EvaluationRun, KnowledgeEntryTranslation, RedFlagRule, RedFlagRuleTranslation
+from .models import (
+    EvaluationRun,
+    KnowledgeEntryTranslation,
+    RedFlagRule,
+    RedFlagRuleTranslation,
+    TriageHistory,
+)
 from .services import get_engine, run_evaluation
-
 TONES = {"LOW": "low", "MODERATE": "moderate", "HIGH": "high"}
 
 
@@ -102,7 +110,7 @@ def set_language(request):
 
 @require_POST
 def api_chat(request):
-    """Chat endpoint. The message is analysed and discarded: nothing is stored or logged."""
+    """Chat endpoint. Analyses symptoms and saves history for authenticated users."""
     lang = get_lang_code(request)
     ui = strings_for(lang)
     try:
@@ -113,8 +121,21 @@ def api_chat(request):
     error = _validate(text, bool(data.get("agree")), ui)
     if error:
         return JsonResponse({"error": error}, status=400)
-    return JsonResponse(_payload(get_engine().analyze(text), request.user.is_staff, lang))
 
+    result = get_engine().analyze(text)
+    payload = _payload(result, request.user.is_staff, lang)
+
+    if request.user.is_authenticated:
+        top_title = ((payload.get("top") or {}).get("title") or "")[:150]
+        TriageHistory.objects.create(
+            user=request.user,
+            query_text=text,
+            matched_topic=top_title,
+            urgency=result.urgency,
+            language_code=lang,
+        )
+
+    return JsonResponse(payload)
 
 @require_GET
 def find_care(request):
@@ -171,3 +192,35 @@ def evaluation(request):
         "latest": latest, "matrix": matrix, "history": EvaluationRun.objects.all()[:10],
         "per_class": latest.report["per_class"] if latest else None,
     })
+
+def register_view(request):
+    if request.user.is_authenticated:
+        return redirect("triage:chat")
+    form = UserCreationForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        return redirect("triage:chat")
+    return render(request, "triage/register.html", {"form": form})
+
+
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect("triage:chat")
+    form = AuthenticationForm(request, data=request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        login(request, form.get_user())
+        return redirect("triage:chat")
+    return render(request, "triage/login.html", {"form": form})
+
+
+def logout_view(request):
+    logout(request)
+    return redirect("triage:home")
+
+
+@login_required(login_url="triage:login")
+def history_view(request):
+    items = TriageHistory.objects.filter(user=request.user)[:30]
+    return render(request, "triage/history.html", {"items": items})
+

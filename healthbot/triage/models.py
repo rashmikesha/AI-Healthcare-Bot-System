@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -149,3 +150,17 @@ class RedFlagRuleTranslation(models.Model):
 
     def __str__(self):
         return f"{self.rule.name} [{self.language.code}]"
+
+class TriageHistory(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="triage_histories")
+    query_text = models.TextField()
+    matched_topic = models.CharField(max_length=150, blank=True, default="")
+    urgency = models.CharField(max_length=10, choices=Urgency.choices, default=Urgency.LOW)
+    language_code = models.CharField(max_length=10, default="en")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.user.username} - {self.matched_topic or self.query_text[:30]}"

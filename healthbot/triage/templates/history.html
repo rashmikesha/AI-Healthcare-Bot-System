@@ -1,0 +1,33 @@
+{% extends "triage/base.html" %}
+{% block title %}My Triage History — {% t "app.name" %}{% endblock %}
+{% block content %}
+<div class="bg-white border border-sea/15 rounded-xl p-6 shadow-sm">
+  <div class="flex items-center justify-between mb-4">
+    <h1 class="text-2xl font-bold text-sea">My Triage History</h1>
+    <a href="{% url 'triage:chat' %}" class="rounded-lg bg-sea hover:bg-sea-dark text-white px-4 py-2 text-sm font-bold">+ New Check</a>
+  </div>
+  {% if items %}
+    <ul class="space-y-3">
+      {% for item in items %}
+        <li class="p-4 border border-ink/15 rounded-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
+            <span class="text-ink/70">{{ item.created_at|date:"Y-m-d H:i" }} ({{ item.language_code|upper }})</span>
+            <span class="px-2.5 py-0.5 rounded-full font-bold
+              {% if item.urgency == 'HIGH' %}bg-high-tint text-high
+              {% elif item.urgency == 'MODERATE' %}bg-mod-tint text-mod
+              {% else %}bg-low-tint text-low{% endif %}">
+              {{ item.urgency }}
+            </span>
+          </div>
+          <p class="font-bold text-ink">{{ item.query_text }}</p>
+          {% if item.matched_topic %}
+            <p class="text-sm text-sea mt-1">Topic: {{ item.matched_topic }}</p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-ink/70">තාම triage history එකක් save වෙලා නෑ. <a href="{% url 'triage:chat' %}" class="text-sea font-bold underline">Chat</a> එකට ගිහින් check කරන්න.</p>
+  {% endif %}
+</div>
+{% endblock %}
