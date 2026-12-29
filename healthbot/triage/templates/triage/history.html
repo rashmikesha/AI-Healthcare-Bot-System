@@ -1,11 +1,11 @@
 {% extends "triage/base.html" %}
 {% load ui_tags %}
-{% block title %}Login — {% t "app.name" %}{% endblock %}
+{% block title %}{% t "history.title" %} — {% t "app.name" %}{% endblock %}
 {% block content %}
 <div class="bg-white border border-sea/15 rounded-xl p-6 shadow-sm">
   <div class="flex items-center justify-between mb-4">
-    <h1 class="text-2xl font-bold text-sea">My History</h1>
-    <a href="{% url 'triage:chat' %}" class="rounded-lg bg-sea hover:bg-sea-dark text-white px-4 py-2 text-sm font-bold">+ New Check</a>
+    <h1 class="text-2xl font-bold text-sea">{% t "history.title" %}</h1>
+    <a href="{% url 'triage:chat' %}" class="rounded-lg bg-sea hover:bg-sea-dark text-white px-4 py-2 text-sm font-bold">{% t "history.new_check" %}</a>
   </div>
   {% if items %}
     <ul class="space-y-3">
@@ -22,13 +22,17 @@
           </div>
           <p class="font-bold text-ink">{{ item.query_text }}</p>
           {% if item.matched_topic %}
-            <p class="text-sm text-sea mt-1">Topic: {{ item.matched_topic }}</p>
+            <p class="text-sm text-sea mt-1">{% t "history.topic_label" %}: {{ item.matched_topic }}</p>
           {% endif %}
         </li>
       {% endfor %}
     </ul>
   {% else %}
-    <p class="text-ink/70">තාම triage history එකක් save වෙලා නෑ. <a href="{% url 'triage:chat' %}" class="text-sea font-bold underline">Chat</a> එකට ගිහින් check කරන්න.</p>
+    <p class="text-ink/70">
+      {% t "history.empty_prefix" %}
+      <a href="{% url 'triage:chat' %}" class="text-sea font-bold underline">{% t "nav.chat" %}</a>
+      {% t "history.empty_suffix" %}
+    </p>
   {% endif %}
 </div>
 {% endblock %}

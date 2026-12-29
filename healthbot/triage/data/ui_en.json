@@ -151,5 +151,10 @@
   "auth.confirm_password": "Confirm Password",
   "auth.login_error": "Invalid username or password. Please try again.",
   "auth.no_account": "Don't have an account?",
-  "auth.have_account": "Already have an account?"
+  "auth.have_account": "Already have an account?",
+  "history.title": "My History",
+  "history.new_check": "+ New Check",
+  "history.topic_label": "Topic",
+  "history.empty_prefix": "No triage history saved yet. Go to",
+  "history.empty_suffix": "to check."
 }
