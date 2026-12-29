@@ -1,5 +1,6 @@
 """Django settings for the AI Healthcare Bot System (TICT3153 / ICT Expo 5.0)."""
 import os
+import dj_database_url
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -59,7 +60,15 @@ TEMPLATES = [{
 }]
 
 WSGI_APPLICATION = "healthbot.wsgi.application"
-if os.environ.get("DB_ENGINE", "mysql").lower() == "mysql":
+if os.environ.get("DATABASE_URL"):
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=os.environ["DATABASE_URL"],
+            conn_max_age=600,
+            ssl_require=True,
+        )
+    }
+elif os.environ.get("DB_ENGINE", "mysql").lower() == "mysql":
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.mysql",
         "NAME": os.environ.get("DB_NAME", "healthbot"),
